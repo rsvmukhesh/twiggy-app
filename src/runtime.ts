@@ -4,6 +4,8 @@ import { buildApi } from "./api.js";
 import { simulate } from "./orders.js";
 
 export function startService(registerClient?: (app: ReturnType<typeof buildApi>) => void) {
+  console.info("Genie provider:", process.env.GENIE_CHAT_URL ? "custom" :
+    process.env.GROQ_API_KEY?.trim() ? "groq" : "rules");
   const db = new PrismaClient();
   const app = buildApi(db);
   registerClient?.(app);

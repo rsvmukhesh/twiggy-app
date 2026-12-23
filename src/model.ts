@@ -35,7 +35,15 @@ export async function interpret(message: string, report?: (tokens:number | null)
       }}} : {tools: [{ type: "function", function: { name: "search_restaurants",
         description: "Find a dish or cuisine", parameters: z.toJSONSchema(query) } }]}) })
     });
-    if (!res.ok) return;
+    if (!res.ok) {
+      if (groq) {
+        const code = (await res.json().catch(() => null))?.error?.code;
+        const known = ["invalid_api_key","model_not_found","model_decommissioned",
+          "tool_use_failed","rate_limit_exceeded","invalid_request_error","organization_restricted"];
+        console.warn("Genie Groq HTTP status", res.status, known.includes(code) ? code : "unspecified");
+      }
+      return;
+    }
     const response = await res.json();
     const tokens = response.usage?.total_tokens;
     report?.(Number.isSafeInteger(tokens) && tokens >= 0 ? tokens : null);
@@ -44,5 +52,10 @@ export async function interpret(message: string, report?: (tokens:number | null)
     if (!Array.isArray(calls) || calls.length !== 1) return;
     const fn = calls[0]?.function;
     if (fn?.name === "search_restaurants") return query.parse(JSON.parse(fn.arguments));
-  } catch { return; }
+  } catch (error) {
+    if (groq) console.warn("Genie Groq request failed", error instanceof z.ZodError ?
+      "validation" : error instanceof SyntaxError ? "invalid JSON" :
+      error instanceof Error && error.name === "TimeoutError" ? "timeout" : "transport");
+    return;
+  }
 }
