@@ -97,12 +97,17 @@ function toolsFor(db: Prisma.TransactionClient, userId: string) {
     return found;
   }));
   server.registerTool("add_to_cart", {
-    description: "Use action set_budget with budget in rupees alone for a user-requested cart limit. Other actions require dishId. Default add increments by quantity (default 1). Set requires the desired final quantity. Remove deletes a whole line. Swap replaces previousId with dishId and preserves quantity. Omit quantity for remove and swap.",
+    description: "Use clear alone to empty the cart and reset the cart limit. Use set_budget with budget alone for a user-requested limit in rupees. Other actions require dishId. Default add increments by quantity (default 1). Set requires the desired final quantity. Remove deletes a whole line. Swap replaces previousId with dishId and preserves quantity. Omit quantity for remove and swap.",
     inputSchema: z.strictObject({ dishId: dishId.optional(), previousId: dishId.optional(),
-      action: z.enum(["add","set","remove","swap","set_budget"]).optional(),
+      action: z.enum(["add","set","remove","swap","set_budget","clear"]).optional(),
       budget: z.int().positive().max(2147483647).optional(), quantity: quantity.optional() }),
     outputSchema: basket
   }, ({ action = "add", dishId, quantity, previousId, budget }) => result(async () => {
+    if (action === "clear") {
+      if (dishId !== undefined || previousId !== undefined || quantity !== undefined || budget !== undefined)
+        throw new CartError("Supply only the clear action");
+      return cart(db, userId, { action });
+    }
     if (action === "set_budget") {
       if (!budget || dishId || previousId || quantity) throw new CartError("Supply only action and budget");
       return cart(db, userId, { action, budget });

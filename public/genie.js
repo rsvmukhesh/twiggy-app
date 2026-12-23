@@ -96,6 +96,7 @@ const toolLabels = {
   track_order:"Check delivery status", cancel_order:"Request cancellation"
 };
 el("chatPreview").onclick = () => send("preview");
+el("clearCart").onclick = () => { if (!busy) send("Clear my cart"); };
 chat.onsubmit = e => { e.preventDefault(); send(chat.elements[0].value); };
 document.querySelectorAll(".chips button").forEach(b => b.onclick = () => send(b.textContent));
 

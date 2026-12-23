@@ -279,7 +279,7 @@ For remote use, configure HOST and PORT behind HTTPS.
 | --- | --- |
 | search_restaurants | Optional catalog filters above, with JSON numbers and booleans. Returns up to three dishes per restaurant by default. Use allMatches=true for all matches or usualOnly=true for dishes from the user's last 20 delivered orders. |
 | get_menu | restaurantId and optional catalog filters. |
-| add_to_cart | Use dishId with add (default), set, remove or swap. Use set_budget with budget alone. See examples below. |
+| add_to_cart | Use dishId with add (default), set, remove or swap. Use set_budget with budget alone. Use `{"action":"clear"}` alone to empty the cart, reset its temporary limit and invalidate previews. |
 | view_cart | Empty object. Returns items and totals. |
 | preview_order | Empty object. Show the returned preview and wait for approval. |
 | place_order | confirmationId from the approved preview. If status is EXTRA_CONFIRMATION_REQUIRED, obtain a second approval before using the replacement ID. Only PLACED returns orderId. |
@@ -388,7 +388,7 @@ It revokes its temporary session. The rules-only benchmark disables Groq.
 
 ## Intent evaluations
 
-Run `pnpm run test:genie` on a seeded, isolated test database for 20 additional
+Run `pnpm run test:genie` on a seeded, isolated test database for 25 additional
 chat scenarios. These verify search choices, lowest price, dietary restrictions,
 cart edits and repeated confirmation against stored records. They run without
 model inference and are scored separately from the supplied benchmark.

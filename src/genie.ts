@@ -81,8 +81,17 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     return "Chat ended. Your cart and orders are unchanged. You can type “track” anytime to check your latest order.";
   }
   if (/^(no|cancel|never mind|nevermind)$/.test(text)) return "Your cart is unchanged. I won’t place an order.";
-  const followup = text.replace(/^(?:(?:can|could|would) you |please )+/, "").replace(/ please$/, "");
-  if (/\b(don't|do not|not now|no order)\b/.test(text)) return "Your cart is unchanged.";
+  const followup = text.replace(/^no[, ]+ *(?=(?:please )?(?:delete|remove|clear|empty)\b)/, "")
+    .replace(/^(?:(?:can|could|would) you |please )+/, "").replace(/ please$/, "");
+  if (/\b(don'?t|do not|never|not now|no order)\b/.test(text)) return "Your cart is unchanged.";
+  const clearCart = /^(?:clear|empty|delete|remove)(?: out)? (?:my |the |this )?(?:current )?(?:cart|basket)(?: items| contents)?$/.test(followup)
+    || /^(?:clear|empty|delete|remove) (?:everything|all|(?:all )?(?:my |the )?(?:current )?(?:items|dishes|products))(?: (?:from|in) (?:my |the |this )?(?:current )?(?:cart|basket))?$/.test(followup);
+  if (clearCart) {
+    await call("add_to_cart", {action:"clear"});
+    return "Your cart is empty. No order was placed.";
+  }
+  if (/\b(?:remove|delete|clear|empty)\b/.test(followup) && !/^(remove|delete)\b/.test(followup))
+    return "Do you want to clear the cart or remove a specific dish?";
   const cancel = /^cancel (my |the )?order$/.test(followup);
   const tracking = /^(track|tracking|status|updates?|any updates?|order status|order updates?|track for updates|track (my |the )?(order|delivery|food)( for updates)?|check (my )?order status|where('s| is) my (order|food|delivery)|what('s| is) (the )?status of my order|when will my (order|food) arrive|i(?:'ve| have)? already (ordered|placed (an |my )?order)|already ordered)$/.test(followup);
   if (cancel || tracking) {
@@ -209,9 +218,9 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
   const swap = /^(swap|replace)|less spicy/.test(followup);
   const edit = /^(make (it|that)|remove|delete)/.test(followup);
   const explicitId = text.match(/\bd\d{4}\b/)?.[0];
-  const subject = followup.split(/\b(?:for|with)\b/)[0];
+  const subject = followup.split(/\b(?:for|with)\b/)[0].replace(/ from (?:my |the )?cart$/, "");
   const named = subject.match(foods)?.[0];
-  const generic = /^(?:remove|delete|swap|replace)(?: the)?(?: it| that| item| dish)?$/.test(subject.trim());
+  const generic = /^(?:remove|delete|swap|replace)(?: the| this| my)?(?: current)?(?: it| that| item| dish)?$/.test(subject.trim());
   const target = basket.items.filter(i => explicitId ? explicitId === i.dishId.toLowerCase()
     : named ? i.name.toLowerCase().includes(named)
     : increment || generic || /^make (it|that)|^less spicy/.test(followup)

@@ -53,6 +53,8 @@ h2{margin:16px 0 0;letter-spacing:-.8px}
 #chatBudget{font-size:14px;color:var(--muted)}
 #chatBudget.overBudget{color:#a32c1d;font-weight:600}
 #chatPreview{width:100%;margin-bottom:12px}
+#clearCart{display:block;margin:0 0 10px;width:100%}
+#clearCart[hidden]{display:none}
 dialog{border:1px solid var(--line);color:inherit;border-radius:24px;width:min(440px,94vw);padding:26px;max-height:94dvh;box-shadow:0 16px 80px #25174014}
 dialog::backdrop{background:#e8e2fb40;backdrop-filter:blur(4px)}
 dialog h2{margin:0}
@@ -83,6 +85,7 @@ dialog code{display:block;margin-bottom:10px}
   #chatItems:has(p){display:none}
   #chatBudget,#chatPreview{margin:0;font-size:13px}
   #chatPreview{padding:8px 12px}
+  #clearCart{grid-column:1/-1;margin:0;padding:6px 12px}
   #feed{padding:0 3px;font-size:15px}
   #chat{padding:4px;margin-top:6px}
   #chat button{padding:10px 15px}

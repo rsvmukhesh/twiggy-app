@@ -184,6 +184,7 @@ function render(cart) {
   el("chatBudget").textContent = over ? "₹" + Math.abs(cart.remainingBudget) + " over budget. Reduce the cart to continue."
     : "₹" + cart.remainingBudget + " left in your budget";
   el("chatPreview").hidden = over || !cart.items.length;
+  el("clearCart").hidden = !cart.items.length;
 }
 async function refresh() {
   const key = token;

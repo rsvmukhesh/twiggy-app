@@ -216,6 +216,14 @@ test("Genie conversation in Edge", { timeout: 60000 }, async () => {
       if (process.env.GENIE_SCREENSHOTS === "1")
         await page.screenshot({ path: "docs/screenshots/" + name + ".png" });
     };
+    await page.fill("#chat input", "order vada pav");
+    await page.press("#chat input", "Enter");
+    await page.waitForSelector("#clearCart");
+    await page.waitForSelector("#account:enabled");
+    await page.click("#clearCart");
+    await page.waitForSelector("#clearCart", {state:"hidden"});
+    assert.equal(await page.innerText("#chatTotal"), "₹0");
+    assert.ok(await page.isHidden("#chatPreview"));
     await capture("welcome");
     await page.setViewportSize({ width: 375, height: 812 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

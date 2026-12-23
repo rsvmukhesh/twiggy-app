@@ -8,6 +8,11 @@ delete process.env.GROQ_API_KEY;
 type Choice = {name:string; restaurant:string; total:number; quantity:number};
 type Scenario = {messages:string[]; expected:string; allergens?:string[]};
 const cases:Scenario[] = [
+  {messages:["order medu vada","no delete current items from my cart","yes"], expected:"cleared"},
+  {messages:["order medu vada","add idli sambar","remove all items from my cart"], expected:"clear multiple"},
+  {messages:["order medu vada","don't delete my cart"], expected:"preserved"},
+  {messages:["order medu vada","no, remove the current item from my cart"], expected:"single"},
+  {messages:["empty my cart"], expected:"already empty"},
   {messages:["May I see masala dosa?"], expected:"search:masala dosa"},
   {messages:["Pav Bhaji please"], expected:"search:pav bhaji"},
   {messages:["Could I browse Medu Vada?"], expected:"search:medu vada"},
@@ -36,8 +41,9 @@ test("Genie menu and checkout scenarios", async t => {
   const base = await app.listen({host:"127.0.0.1",port:0});
   t.after(async () => {app.server.closeAllConnections(); await app.close(); await db.$disconnect();});
   for (const {messages,expected,allergens=[]} of cases) await t.test(messages.join(" → ")+" / "+expected, async () => {
+    const mumbai = messages[0] === "order medu vada";
     const response = await app.inject({method:"POST",url:"/api/eval/token",
-      payload:{city:"Bengaluru",diet:"veg",budget:500,allergens}});
+      payload:{city:mumbai?"Mumbai":"Bengaluru",diet:mumbai?"nonveg":"veg",budget:mumbai?1000:500,allergens}});
     assert.equal(response.statusCode,200);
     const authorization = "Bearer "+response.json().token;
     const userId = (await authenticate(db,authorization))!.userId;
@@ -51,14 +57,21 @@ test("Genie menu and checkout scenarios", async t => {
         assert.equal(events.at(-1).done,true);
         choices = events.find(e=>e.options)?.options ?? [];
         text = events.map(e=>e.delta).join("");
+        if (message==="order medu vada") assert.match(text,/Place this order/);
+        if (message==="add idli sambar") assert.equal(events.filter(e=>e.cart).at(-1).cart.items.length,2);
+        if (/delete|remove|empty/.test(message) && expected!=="preserved" && expected!=="removed") {
+          assert.ok(!events.some(e=>e.tool==="search_restaurants" || e.modelUsage));
+          assert.equal(events.filter(e=>e.cart).at(-1)?.cart.total,0);
+          assert.match(text,/cart is empty/i);
+        }
         if (message==="order vada pav" && !allergens.length) assert.match(text,/Place this order/);
         const count = await db.order.count({where:{userId}});
         assert.equal(count, expected==="one order" && message==="yes" ? 1 : 0);
       }
       const items = await db.cartItem.findMany({where:{cart:{userId,status:"ACTIVE"}},include:{dish:true}});
-      assert.equal(items.length,["two","refused"].includes(expected)?1:0,text);
+      assert.equal(items.length,["two","refused","preserved"].includes(expected)?1:0,text);
       if (items.length) {
-        assert.match(items[0].dish.name,/^Vada Pav/);
+        assert.match(items[0].dish.name,expected==="preserved"?/^Medu Vada/:/^Vada Pav/);
         assert.equal(items[0].quantity,expected==="two"?2:1);
       }
       if (expected.startsWith("search:")) {
@@ -73,7 +86,7 @@ test("Genie menu and checkout scenarios", async t => {
       if(expected==="clarify") assert.equal(text.match(/\?/g)?.length,1);
       if(expected==="invalid option") assert.match(text,/look up again/);
       if(expected==="unavailable") assert.match(text,/couldn’t find/);
-      if(["refused","removed","one order"].includes(expected)) assert.match(text,/fresh preview/);
+      if(["refused","removed","one order","cleared"].includes(expected)) assert.match(text,/fresh preview/);
     } finally {
       await db.order.deleteMany({where:{userId}});
       await db.user.delete({where:{id:userId}});
