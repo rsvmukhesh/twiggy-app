@@ -40,10 +40,15 @@ test("Genie offers MCP choices, handles follow-ups and confines model proposals 
       return { text:events.map(e=>e.delta).join(""), tools:events.map(e=>e.tool).filter(Boolean),
         cart:events.filter(e=>e.cart).at(-1)?.cart };
     }
-    const exact = await say("find pav bhaji for me");
+    const ambiguous = await say("order masala dosa or pav bhaji");
+    assert.equal(ambiguous.text, "Which would you prefer, masala dosa or pav bhaji?");
+    assert.deepEqual(ambiguous.tools, ["view_cart"]);
+    const exact = await say("look up pav bhaji for me");
     assert.match(exact.text, /pav bhaji/i);
     assert.equal(exact.cart.total, 0);
     assert.equal(requests.length, 0);
+    assert.match((await say("1")).text, /Place this order/);
+    assert.equal((await say("remove it")).cart.total, 0);
     const suggestions = await say("Something thin and crispy");
     assert.deepEqual(suggestions.tools, ["view_cart","search_restaurants"]);
     assert.match(suggestions.text, /1\. 1 × .*dosa.*from/i);
@@ -96,7 +101,7 @@ test("Genie offers MCP choices, handles follow-ups and confines model proposals 
 test("mobile registration, logout, login and revoked session in Edge", { timeout: 60000 }, async () => {
   const db = new PrismaClient();
   const app = buildApi(db);
-  registerChatClient(app);
+  registerChatClient(app, "/genie");
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   const email = randomUUID() + "@example.org", password = randomUUID().slice(0, 12);
   try {
@@ -109,7 +114,7 @@ test("mobile registration, logout, login and revoked session in Edge", { timeout
       await page.fill('[name=email]', email);
       await page.fill('[name=password]', password);
     };
-    await page.goto(base);
+    await page.goto(base + "/genie");
     await page.click("#signupMode");
     await fill();
     assert.equal(await page.isVisible("#setup"), false);
@@ -176,7 +181,7 @@ test("mobile registration, logout, login and revoked session in Edge", { timeout
 test("Genie conversation in Edge", { timeout: 60000 }, async () => {
   const db = new PrismaClient();
   const app = buildApi(db);
-  registerChatClient(app);
+  registerChatClient(app, "/genie");
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   let userId: string | undefined;
   try {
@@ -185,7 +190,7 @@ test("Genie conversation in Edge", { timeout: 60000 }, async () => {
     page.setDefaultTimeout(6500);
     page.on("pageerror", error => console.error(error.message));
     const issued = page.waitForResponse(base + "/api/eval/token");
-    await page.goto(base);
+    await page.goto(base + "/genie");
     await page.click("#demo");
     assert.equal((await page.request.get(base + "/healthz")).status(), 200);
     assert.equal((await page.request.get(base + "/readyz")).status(), 200);

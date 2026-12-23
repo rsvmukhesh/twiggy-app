@@ -102,13 +102,13 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
   let basket = await call("view_cart");
   if (text === "view cart") return basket.items.length ? "Cart total ₹" + basket.total + "." : "Your cart is empty.";
   const spendingText = text.replace(/\d+\s*(?:minutes?|mins?|hours?|hrs?)\b/g, "duration");
-  const limit = spendingText.match(/\b(?:under|below|budget(?: of)?|up to|within|max)\s*(?:₹|rs\.?)?\s*(\d+(?:,\d+)*)/);
+  const limit = spendingText.match(/\b(?:under|below|budget(?: of)?|up to|within|max(?:imum)?)\s*(?:₹|rs\.?)?\s*(\d+(?:,\d+)*)/);
   if (limit) {
     const budget = Number(limit[1].replaceAll(",", ""));
     if (!Number.isInteger(budget) || budget < 1 || budget > 2147483647)
       return "What positive whole-rupee budget should I use?";
     basket = await call("add_to_cart", { action:"set_budget", budget });
-    if (/^(?:keep (?:everything|it) |(?:set )?(?:my |the )?)?(?:under|below|budget|up to|within|max)\b/.test(text)
+    if (/^(?:keep (?:everything|it) |(?:set )?(?:my |the )?)?(?:under|below|budget|up to|within|max(?:imum)?)\b/.test(text)
         && !foods.test(text) && !/spicy|lunch|dinner|breakfast/.test(text)) {
       return basket.remainingBudget < 0
         ? "Your cart exceeds the ₹" + basket.budget + " budget. Which item should I change?"
@@ -128,6 +128,9 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     s.avoid = [...new Set(s.avoid)];
   }
   const cap = basket.budget;
+  const alternatives = text.split(/\s+or\s+/).map(part => part.match(foods)?.[0]).filter(Boolean);
+  if (new Set(alternatives).size > 1)
+    return "Which would you prefer, " + [...new Set(alternatives)].join(" or ") + "?";
   type Dish = z.infer<typeof responses.get_menu>["dishes"][number];
   const safe = (d: Dish) => (!s.veg || d.vegType === "VEG") && (!s.jain || (d.jainFriendly && d.vegType === "VEG"))
     && !d.allergens.some(a => s.avoid.includes(a)) && d.etaMinutes <= (s.eta ?? Infinity);
@@ -161,7 +164,8 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     return [...rows, rows.length === 1 ? "Would you like this dish? Reply “add option 1”." :
       "Which should I add? Reply “add option 1” or choose another number."].join("\n");
   }
-  const selection = followup.match(/^(?:add|order|choose|pick) (?:the )?(?:option )?([1-9]|first|second|third)(?: one| option)?$/);
+  const selection = followup.match(/^(?:add|order|choose|pick) (?:the )?(?:option )?([1-9]|first|second|third)(?: one| option)?$/)
+    ?? (choices && followup.match(/^(?:the )?(?:option )?([1-9]|first|second|third)(?: one| option)?$/));
   if (selection && (choices || /option|first|second|third/.test(followup))) {
     const index = ["first","second","third"].indexOf(selection[1]);
     const choice = choices?.[index < 0 ? Number(selection[1]) - 1 : index];
@@ -284,7 +288,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     return "I couldn’t find a match for " + quantity + " within ₹" + (cap - basket.total) + ". What would you like to change?";
   }
   if (!choice) return "I couldn’t find a match within your restrictions. Would you like a different dish?";
-  if (/^(show|find|suggest|recommend|what)/.test(followup)) return offer(options, quantity);
+  if (/^(show|find|suggest|recommend|what|search|look up|list|compare|do you have|is there)\b/.test(followup)) return offer(options, quantity);
   await call("add_to_cart", swap ? { action: "swap", previousId: old.dishId, dishId: choice.id }
     : { dishId: choice.id, quantity });
   return preview();

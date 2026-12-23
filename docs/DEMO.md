@@ -2,7 +2,7 @@
 
 ## Three-minute demonstration
 
-1. Start the backend as described in README.md. Run pnpm run check:mcp.
+1. Open [Genie](https://twiggy-genie-api-jwqk.onrender.com/genie/) and choose Try the demo. Run pnpm run check:mcp https://twiggy-genie-api-jwqk.onrender.com.
 2. Use Inspector with a Bengaluru vegetarian profile, peanut exclusion and ₹5,000 budget.
 3. Show get_menu for R001. Add D0001, view the cart and preview. Change quantity to seven.
    The old approval is invalid. Display the updated ₹2,401 preview.

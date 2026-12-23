@@ -1,8 +1,8 @@
 # Twiggy architecture
 
-The default entry point src/server.ts starts only the backend. The compiled service
-requires no web assets. scripts/serve-genie.ts is a separate development entry point
-for the optional chat client and is excluded from the production TypeScript build.
+src/server.ts mounts the Genie chat under /genie/ alongside the API.
+src/genie-web.ts serves only the four allowlisted chat assets. The delivery
+service has no separate shopping frontend.
 
 One Node process hosts the commerce API, MCP transport and Genie. They share PostgreSQL
 and TypeScript services. Genie still goes through MCP so its behavior exercises the same

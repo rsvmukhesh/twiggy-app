@@ -22,7 +22,7 @@ wait for readiness before running the MCP check. Do not store credentials in Git
    for the evaluated local-rules configuration.
 3. Run `pnpm install --frozen-lockfile --prod=false` and `pnpm run build`. Keep dist/,
    node_modules/ and the generated Prisma client together on the target platform.
-   The backend runtime requires no public/ directory. Keep the source checkout available
+   Keep public/ for the Genie chat at /genie/. Keep the source checkout available
    to the migration and seed jobs.
 4. Apply committed migrations with `pnpm run db:deploy`. Run `pnpm run db:seed` once on
    a new demo database. It updates existing source IDs. The configured Neon catalog was

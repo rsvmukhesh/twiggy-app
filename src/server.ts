@@ -1,3 +1,4 @@
+import { registerChatClient } from "./genie-web.js";
 import { startService } from "./runtime.js";
 
-startService();
+startService(app => registerChatClient(app, "/genie"));

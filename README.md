@@ -1,7 +1,9 @@
 # Twiggy delivery backend
 
-The default service is API-only. It serves the commerce REST API, Streamable HTTP MCP,
-the Genie message endpoint and order events. No browser or static assets are required.
+[Open Genie chat](https://twiggy-genie-api-jwqk.onrender.com/genie/) · [Requirements audit](docs/REQUIREMENTS.md)
+
+The commerce backend serves REST, authenticated MCP and order events.
+Genie is the only web interface.
 Genie and authenticated external MCP clients use the
 same catalog, cart and checkout rules across six cities. The local agent works without
 a model key. No payments are taken or real orders sent.
@@ -11,7 +13,7 @@ a model key. No payments are taken or real orders sent.
 
 ## Verification summary
 
-The backend passed 22 tests on an isolated PostgreSQL instance. The direct SDK
+The backend passed 23 tests on an isolated PostgreSQL instance. The direct SDK
 simulation ran 15 independent ordering sessions across six cities and four diets.
 MCP Inspector listed the tools and read the cart. A separate agent safety test
 verified that model-proposed placement cannot bypass user approval. The supplied
@@ -96,7 +98,7 @@ pnpm start
 ```
 
 For TypeScript development run **pnpm dev** instead of **pnpm start**.
-Both start the backend only. GET / and static asset paths return JSON 404 responses.
+Open /genie/ for chat. The service root remains a JSON 404.
 From another PowerShell terminal in the project root, check service and database readiness.
 
 ~~~powershell
@@ -108,11 +110,10 @@ pnpm.cmd run check:mcp
 Expect ok, ready and a passing MCP check. Use a separate seeded database for
 **pnpm test** and evaluations. The backend tests require no browser.
 
-## Optional Genie client
+## Genie chat
 
-For a local chat walkthrough only, run **pnpm.cmd run dev:genie** in place of
-**pnpm dev**. This separate development entry point registers the chat assets.
-The production server never registers those routes.
+Use /genie/ on the deployed service or the standard local server. The dedicated
+local dev:genie command also serves the same client at its root.
 
 Choose Sign in, Create account, or Try the demo on first visit. The demo creates an
 isolated Bengaluru vegetarian session with a ₹500 budget. Sign out to switch accounts.
@@ -272,7 +273,7 @@ pnpm exec mcp-inspector --cli $endpoint --transport http --header $auth --method
 Use disposable test tokens for CLI checks. Command arguments may be visible to other local processes.
 The endpoint authenticates each POST independently and uses JSON responses. GET and DELETE
 return 405. Requests with an Origin header require an exact match to MCP_ALLOWED_ORIGIN.
-For remote use, configure HOST and PORT behind HTTPS. No public endpoint is provisioned here.
+For remote use, configure HOST and PORT behind HTTPS.
 
 | Tool | Inputs and behavior |
 | --- | --- |
@@ -402,7 +403,7 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 | Clarifications | 6 |
 | Detected constraint violations | 0 |
 | Mean MCP calls per task | 5.075 |
-| Mean / p95 latency per task | 138.775 / 239 ms |
+| Mean / p95 latency per task | 136.325 / 219 ms |
 | Model API cost | $0 |
 
 The [case report](docs/eval-results.json) includes inputs, expected outcomes, actual
