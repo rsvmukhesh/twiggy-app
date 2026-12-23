@@ -349,6 +349,10 @@ pnpm.cmd run check:llm
 pnpm.cmd run dev:ollama
 ~~~
 
+The Ollama backend defaults to http://127.0.0.1:3001 so the standard API can
+keep port 3000. An explicit PORT overrides this default. Check /healthz for
+the process and /readyz for database and catalog availability.
+
 The check sends “Find pav bhaji for me” to Genie. The live local model proposes
 a search. MCP returns the restaurant data and the test verifies that no purchase
 occurred. Three consecutive runs used 413, 409 and 409 tokens with response

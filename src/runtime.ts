@@ -25,5 +25,12 @@ export function startService(registerClient?: (app: ReturnType<typeof buildApi>)
   });
   app.listen({ port: Number(process.env.PORT ?? 3000), host: process.env.HOST ?? "127.0.0.1" })
     .then(url => console.log("Twiggy listening on", url))
-    .catch(() => { console.error("API startup failed"); process.exitCode = 1; });
+    .catch(async (error: NodeJS.ErrnoException) => {
+      const port = process.env.PORT ?? "3000";
+      console.error(error.code === "EADDRINUSE"
+        ? `API startup failed: port ${port} is in use. Set PORT to a free port and retry.`
+        : `API startup failed (${error.code ?? "unknown error"}). Check HOST and PORT.`);
+      process.exitCode = 1;
+      await app.close();
+    });
 }
