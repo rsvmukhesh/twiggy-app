@@ -48,7 +48,8 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     if (name === "view_cart" || name === "add_to_cart") emit({ cart: data });
     return data as z.infer<(typeof responses)[K]>;
   }
-  const text = message.trim().toLowerCase().replace(/’/g, "'").replace(/[.!?]+$/, "").replace(/\s+/g, " ");
+  const text = message.trim().toLowerCase().replace(/’/g, "'").replace(/[.!?]+$/, "").replace(/\s+/g, " ")
+    .replace(/\b[vw]ada[ -]*(?:pav|pao|paav)s?\b/g, "vada pav");
   const pending = s.confirmation;
   const choices = s.choices;
   s.choices = undefined;
@@ -144,13 +145,14 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
   }
   if (/^(preview|checkout|preview order|place order)$/.test(text)) return preview();
   type Option = Dish & { restaurantId:string; restaurantName:string };
-  function offer(options: Option[], quantity:number, alternative = false) {
+  function offer(options: Option[], quantity:number, alternative = false, byRestaurant = false) {
     const seen = new Set<string>();
     const shortlist: Option[] = [];
     for (const option of options) {
       const name = option.name.replace(/ \([^)]+\)$/, "");
-      if (seen.has(name)) continue;
-      seen.add(name);
+      const key = byRestaurant ? option.restaurantId : name;
+      if (seen.has(key)) continue;
+      seen.add(key);
       shortlist.push(option);
       if (shortlist.length === 3) break;
     }
@@ -262,7 +264,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
   }
   if (unitLimit < 1) return "That won’t fit your ₹" + cap + " budget.";
   const previous = swap ? (await call("get_menu", { restaurantId })).dishes.find(d => d.id === old.dishId) : undefined;
-  const { restaurants } = await call("search_restaurants", {
+  const { restaurants, blockedAllergens } = await call("search_restaurants", {
     q, maxPrice: unitLimit, maxEta: s.eta, minSpice: !mild && /spicy/.test(text) ? 3 : undefined, allMatches: true
   });
   const options = candidates(restaurants.filter(r => !restaurant || r.name.toLowerCase() === restaurant)
@@ -270,6 +272,20 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
       || r.cuisine.toLowerCase().includes(dish)) })))
     .filter(d => (!swap || d.id !== old.dishId) && (!mild || d.spiceLevel < (previous?.spiceLevel ?? 3)));
   const choice = options[0];
+  if (dish && menuNames.includes(dish) && !swap && !restaurant) {
+    const label = dish.replace(/\b\w/g, c => c.toUpperCase());
+    if (!choice) {
+      const exact = restaurants.flatMap(r => r.dishes).filter(d => d.name.toLowerCase().includes(dish));
+      const blocked = blockedAllergens ?? s.avoid.filter(a => exact.length && exact.every(d => d.allergens.includes(a)));
+      if (blocked.length) return "I couldn’t find a suitable " + label + ". All matching listings contain " +
+        blocked.map(a => a.replace("_"," ")).join(" and ") + ", which you avoid. Would you like a different dish?";
+      if (restaurantId && exact.length && !restaurants.some(r => r.id === restaurantId))
+        return label + " is only available at other restaurants for this search. Your cart can only contain items from one restaurant. Would you like to keep your current cart?";
+      return "I couldn’t find " + label + " within your current city, budget and preferences. Would you like to try another dish?";
+    }
+    if (text === dish || /^(show|find|suggest|recommend|what|search|look up|list|compare|do you have|is there)\b/.test(followup))
+      return offer(options, quantity, false, true);
+  }
   if (!choice && q && !swap) {
     const other = await call("search_restaurants", {
       maxPrice:unitLimit, maxEta:s.eta, minSpice:!mild && /spicy/.test(text) ? 3 : undefined, allMatches:true

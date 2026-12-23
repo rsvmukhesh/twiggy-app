@@ -40,6 +40,10 @@ test("Genie offers MCP choices, handles follow-ups and confines model proposals 
       return { text:events.map(e=>e.delta).join(""), tools:events.map(e=>e.tool).filter(Boolean),
         cart:events.filter(e=>e.cart).at(-1)?.cart };
     }
+    const blocked = await say("show vada pav");
+    assert.match(blocked.text, /Vada Pav.*peanut/);
+    assert.doesNotMatch(blocked.text, /Medu Vada|Sprouts Chaat|Idli Sambar/);
+    assert.equal(blocked.cart.total, 0);
     const ambiguous = await say("order masala dosa or pav bhaji");
     assert.equal(ambiguous.text, "Which would you prefer, masala dosa or pav bhaji?");
     assert.deepEqual(ambiguous.tools, ["view_cart"]);
@@ -197,6 +201,16 @@ test("Genie conversation in Edge", { timeout: 60000 }, async () => {
     const token = (await (await issued).json()).token;
     userId = (await authenticate(db, "Bearer " + token))?.userId;
     assert.ok(userId);
+    // The unmodified Bengaluru demo profile can see all three open sellers.
+    await page.waitForSelector("#chat input");
+    await page.fill("#chat input", "vada pav");
+    await page.press("#chat input", "Enter");
+    await page.waitForSelector(".option:nth-of-type(3)");
+    const listings = await page.locator(".option").allInnerTexts();
+    assert.equal(listings.length, 3);
+    assert.ok(listings.every(row => /Vada Pav/i.test(row)));
+    assert.equal(new Set(await page.locator(".option small").allInnerTexts().then(rows => rows.map(row => row.split(" · ")[0]))).size, 3);
+    assert.equal(await page.innerText("#chatTotal"), "₹0");
     await page.waitForSelector("#chat input");
     const capture = async (name: string) => {
       if (process.env.GENIE_SCREENSHOTS === "1")
@@ -224,6 +238,7 @@ test("Genie conversation in Edge", { timeout: 60000 }, async () => {
       await page.waitForSelector("#account:enabled");
       assert.match(await page.locator(".reply").last().innerText(), expected);
     }
+    await say("vada pav", /Vada Pav.*peanut/);
     await say("Show masala dosa", /Here’s what I found/);
     assert.equal(await page.innerText("#chatTotal"), "₹0");
     await page.locator(".option button").first().click();

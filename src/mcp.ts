@@ -46,7 +46,7 @@ const order = z.object({
 const orderInput = z.strictObject({ orderId: str.min(1).max(100) });
 export const responses = {
   view_cart: basket, add_to_cart: basket, preview_order: approval,
-  search_restaurants: z.object({ restaurants: z.array(menu) }), get_menu: menu,
+  search_restaurants: z.object({ restaurants: z.array(menu), blockedAllergens:z.array(str).optional() }), get_menu: menu,
   place_order: z.union([approval, z.object({ orderId: str, status: z.literal("PLACED"), total: int })]),
   track_order: order, cancel_order: order
 };
@@ -66,9 +66,10 @@ function toolsFor(db: Prisma.TransactionClient, userId: string) {
   server.registerTool("search_restaurants", {
     description: "Search open restaurants in your city. q matches names, cuisine or dishes. maxPrice is rupees per dish, maxEta is minutes. usualOnly limits results to dishes in your last 20 delivered orders.",
     inputSchema: search.extend({ allMatches: bool.optional(), usualOnly: bool.optional() }),
-    outputSchema: z.object({ restaurants: z.array(menu) })
+    outputSchema: responses.search_restaurants
   }, ({ allMatches, usualOnly, ...args }) => result(async () => {
-    const matches = await catalog(db, userId, args);
+    let blockedAllergens: string[] | undefined;
+    const matches = await catalog(db, userId, args, undefined, list => { blockedAllergens = list; });
     const counts = new Map<string, number>();
     if (usualOnly) {
       const history = await db.order.findMany({
@@ -80,7 +81,7 @@ function toolsFor(db: Prisma.TransactionClient, userId: string) {
           counts.set(id, (counts.get(id) ?? 0) + 1);
       }
     }
-    return { restaurants: matches.flatMap(r => {
+    return { ...(blockedAllergens && !usualOnly ? {blockedAllergens} : {}), restaurants: matches.flatMap(r => {
       const dishes = usualOnly ? r.dishes.filter(d => counts.has(d.id))
         .map(d => ({ ...d, deliveredOrders: counts.get(d.id)! }))
         .sort((a,b) => b.deliveredOrders - a.deliveredOrders) : r.dishes;

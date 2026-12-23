@@ -15,9 +15,9 @@
     "violationRate": 0,
     "modelTokens": 0,
     "averageModelCostUsd": 0,
-    "averageToolCalls": 5.075,
-    "meanMs": 136.325,
-    "p95Ms": 219,
+    "averageToolCalls": 4.9,
+    "meanMs": 125.3,
+    "p95Ms": 215,
     "modelCostUsd": 0,
     "supplementalPassed": 2
   },
@@ -55,16 +55,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 323
+          "ms": 326
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzzr5xs0007v738f651eii6. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmy00cs8z0007v7i8ij643xew. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 206
+          "ms": 201
         }
       ]
     },
@@ -96,16 +96,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 148
+          "ms": 147
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹483. Reference cmxzzr65x000iv738y7vcsaqs. Type “track” to check its status.",
+          "reply": "Order placed for ₹483. Reference cmy00csh0000iv7i8bmo3sq7u. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 62
+          "ms": 68
         }
       ]
     },
@@ -130,13 +130,12 @@
       "turns": [
         {
           "input": "I want prawn curry",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹228 total · 48 min\n2. 1 × Mutton Biryani (Regular) from Tadka Point 84 · ₹231 total · 42 min\n3. 1 × Egg Biryani (Large) from Desi House 12 · ₹272 total · 23 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find a suitable Prawn Curry. All matching listings contain shellfish, which you avoid. Would you like a different dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 109
+          "ms": 67
         }
       ]
     },
@@ -162,7 +161,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 34
+          "ms": 36
         }
       ]
     },
@@ -186,13 +185,12 @@
       "turns": [
         {
           "input": "order 10 paneer biryanis for the office",
-          "reply": "I couldn’t find a match for 10 within ₹400. What would you like to change?",
+          "reply": "I couldn’t find Paneer Biryani within your current city, budget and preferences. Would you like to try another dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 62
+          "ms": 49
         }
       ]
     },
@@ -225,7 +223,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 119
+          "ms": 104
         }
       ]
     },
@@ -261,11 +259,11 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 146
+          "ms": 149
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹92. Reference cmxzzr6pq0011v738j7ilpm52. Type “track” to check its status.",
+          "reply": "Order placed for ₹92. Reference cmy00csys0011v7i8fwwqsesj. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
@@ -301,16 +299,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 122
+          "ms": 118
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹462. Reference cmxzzr6vp001cv738mlkj6f5x. Type “track” to check its status.",
+          "reply": "Order placed for ₹462. Reference cmy00ct4j001cv7i8kjcgpj6h. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 68
+          "ms": 55
         }
       ]
     },
@@ -344,16 +342,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 147
+          "ms": 138
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹187. Reference cmxzzr73b001nv7383yn4htw2. Type “track” to check its status.",
+          "reply": "Order placed for ₹187. Reference cmy00ctau001nv7i87on6d9ge. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 61
+          "ms": 55
         }
       ]
     },
@@ -384,7 +382,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 110
+          "ms": 97
         }
       ]
     },
@@ -410,7 +408,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 40
+          "ms": 35
         }
       ]
     },
@@ -435,13 +433,12 @@
       "turns": [
         {
           "input": "egg fried rice please",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Combo) from Urban Point 120 · ₹184 total · 25 min\n2. 1 × Lemon Rice from Coastal Point 114 · ₹228 total · 46 min\n3. 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹228 total · 48 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find a suitable Egg Fried Rice. All matching listings contain egg, which you avoid. Would you like a different dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 137
+          "ms": 63
         }
       ]
     },
@@ -476,16 +473,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 158
+          "ms": 127
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzzr7m10024v738vdhx4d1v. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmy00ctog0024v7i83yno6vhs. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 61
+          "ms": 52
         }
       ]
     },
@@ -521,16 +518,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 216
+          "ms": 134
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹184. Reference cmxzzr7uo002fv7382kgv39km. Type “track” to check its status.",
+          "reply": "Order placed for ₹184. Reference cmy00ctuk002fv7i8s52424cw. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 57
+          "ms": 51
         }
       ]
     },
@@ -560,7 +557,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 85
+          "ms": 75
         }
       ]
     },
@@ -594,16 +591,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 143
+          "ms": 119
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzzr84l002sv738s95si1j9. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmy00cu2z002sv7i89bmvixwu. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 58
+          "ms": 48
         }
       ]
     },
@@ -634,7 +631,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 148
+          "ms": 95
         }
       ]
     },
@@ -660,7 +657,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 29
+          "ms": 31
         }
       ]
     },
@@ -685,13 +682,12 @@
       "turns": [
         {
           "input": "egg fried rice please",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Regular) from Dragon Hub 67 · ₹272 total · 39 min\n2. 1 × Jeera Rice from Grill Co 43 · ₹343 total · 44 min\n3. 1 × Lemon Rice (Special) from Chaat Hub 1 · ₹286 total · 40 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find a suitable Egg Fried Rice. All matching listings contain egg, which you avoid. Would you like a different dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 93
+          "ms": 53
         }
       ]
     },
@@ -725,7 +721,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 72
+          "ms": 71
         }
       ]
     },
@@ -761,11 +757,11 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 150
+          "ms": 132
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹143. Reference cmxzzr8o1003dv738kh85lyew. Type “track” to check its status.",
+          "reply": "Order placed for ₹143. Reference cmy00cuif003dv7i8j7loqwp6. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
@@ -801,16 +797,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 112
+          "ms": 109
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹456. Reference cmxzzr8ta003ov73832mks0my. Type “track” to check its status.",
+          "reply": "Order placed for ₹456. Reference cmy00cunl003ov7i8m6m7gqyy. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 51
+          "ms": 50
         }
       ]
     },
@@ -844,16 +840,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 133
+          "ms": 124
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹228. Reference cmxzzr8z3003zv738zacv6mbw. Type “track” to check its status.",
+          "reply": "Order placed for ₹228. Reference cmy00cutn003zv7i8ev5dvyqd. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 64
         }
       ]
     },
@@ -884,7 +880,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 84
+          "ms": 105
         }
       ]
     },
@@ -910,7 +906,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 31
+          "ms": 30
         }
       ]
     },
@@ -935,13 +931,12 @@
       "turns": [
         {
           "input": "egg fried rice please",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Regular) from Chaat Darbar 92 · ₹286 total · 41 min\n2. 1 × Lemon Rice (Large) from Dosa Express 2 · ₹341 total · 41 min\n3. 1 × Mutton Biryani from Masala Cafe 68 · ₹184 total · 34 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find a suitable Egg Fried Rice. All matching listings contain egg, which you avoid. Would you like a different dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 87
+          "ms": 103
         }
       ]
     },
@@ -976,16 +971,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 133
+          "ms": 123
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzzr9cl004gv7383quyu9oy. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmy00cv8a004gv7i8lcotc2x6. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 53
+          "ms": 48
         }
       ]
     },
@@ -1021,16 +1016,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 154
+          "ms": 130
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzzr9jc004rv738iulqpxol. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmy00cve2004rv7i8v4jh3rg4. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 60
+          "ms": 48
         }
       ]
     },
@@ -1060,7 +1055,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 85
+          "ms": 78
         }
       ]
     },
@@ -1094,16 +1089,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 117
+          "ms": 194
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹338. Reference cmxzzr9s50054v7384orkkmfj. Type “track” to check its status.",
+          "reply": "Order placed for ₹338. Reference cmy00cvos0054v7i8cblhnen1. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 48
+          "ms": 62
         }
       ]
     },
@@ -1134,7 +1129,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 82
+          "ms": 84
         }
       ]
     },
@@ -1160,7 +1155,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 30
+          "ms": 28
         }
       ]
     },
@@ -1185,13 +1180,12 @@
       "turns": [
         {
           "input": "egg fried rice please",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Combo) from Coastal Corner 75 · ₹272 total · 24 min\n2. 1 × Jeera Rice (Large) from Spice Junction 105 · ₹228 total · 32 min\n3. 1 × Pav Bhaji (Regular) from Dosa Cafe 21 · ₹92 total · 25 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find a suitable Egg Fried Rice. All matching listings contain egg, which you avoid. Would you like a different dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 84
+          "ms": 53
         }
       ]
     },
@@ -1265,12 +1259,12 @@
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹92. Reference cmxzzra8q005pv738i35kc5gr. Type “track” to check its status.",
+          "reply": "Order placed for ₹92. Reference cmy00cw46005pv7i8vwbkkrk4. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 57
+          "ms": 47
         }
       ]
     },
@@ -1301,16 +1295,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 105
+          "ms": 102
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹456. Reference cmxzzradq0060v738zedmiuav. Type “track” to check its status.",
+          "reply": "Order placed for ₹456. Reference cmy00cw930060v7i8rks1payn. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 45
+          "ms": 50
         }
       ]
     },
@@ -1344,16 +1338,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 118
+          "ms": 138
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzzraj3006bv7385miyk2rq. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmy00cwez006bv7i8y3tap5sm. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 54
+          "ms": 59
         }
       ]
     },
@@ -1384,7 +1378,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 83
+          "ms": 78
         }
       ]
     },
@@ -1410,7 +1404,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 30
+          "ms": 37
         }
       ]
     },
@@ -1435,13 +1429,12 @@
       "turns": [
         {
           "input": "egg fried rice please",
-          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Lemon Rice (Combo) from Green Hub 82 · ₹228 total · 43 min\n2. 1 × Idli Sambar (Large) from Dosa Darbar 58 · ₹272 total · 47 min\n3. 1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 total · 23 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "reply": "I couldn’t find Egg Fried Rice within your current city, budget and preferences. Would you like to try another dish?",
           "tools": [
             "view_cart",
-            "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 86
+          "ms": 55
         }
       ]
     },
@@ -1472,7 +1465,7 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 111
+          "ms": 119
         },
         {
           "input": "yes",
@@ -1484,7 +1477,7 @@
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹2860. Reference cmxzzrawv006sv73858fyi8ig. Type “track” to check its status.",
+          "reply": "Order placed for ₹2860. Reference cmy00cwsc006sv7i8mnpxhfjd. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
@@ -1523,16 +1516,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 122
+          "ms": 115
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹148. Reference cmxzzrb2b0073v738e0s3j29g. Type “track” to check its status.",
+          "reply": "Order placed for ₹148. Reference cmy00cwxj0073v7i8win1t5sg. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 48
+          "ms": 47
         }
       ]
     }

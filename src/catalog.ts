@@ -46,7 +46,8 @@ export const filters = z.strictObject({
 });
 
 export async function catalog(db: Prisma.TransactionClient, userId: string,
-  f: z.infer<typeof filters>, restaurantId?: string) {
+  f: z.infer<typeof filters>, restaurantId?: string,
+  reportBlocked?: (allergens:string[]) => void) {
   const user = await db.user.findUniqueOrThrow({
     where: { id: userId },
     select: { diet: true, allergens: true, city: true, defaultBudget: true,
@@ -73,6 +74,12 @@ export async function catalog(db: Prisma.TransactionClient, userId: string,
     }
   });
   const query = f.q?.toLowerCase();
+  if (query && reportBlocked) {
+    const exact = restaurants.flatMap(r => r.dishes).filter(d =>
+      d.name.toLowerCase().split(" (")[0] === query);
+    const shared = user.allergens.filter(a => exact.length && exact.every(d => d.allergens.includes(a)));
+    if (shared.length) reportBlocked(shared);
+  }
   return restaurants.flatMap(({ dishes, latitude, longitude, ...restaurant }) => {
     const travel = travelMinutes({ latitude, longitude }, destination);
     const match = !query || restaurant.name.toLowerCase().includes(query)

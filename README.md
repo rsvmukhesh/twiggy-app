@@ -402,8 +402,8 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 | Expected refusals | 11 |
 | Clarifications | 6 |
 | Detected constraint violations | 0 |
-| Mean MCP calls per task | 5.075 |
-| Mean / p95 latency per task | 136.325 / 219 ms |
+| Mean MCP calls per task | 4.9 |
+| Mean / p95 latency per task | 125.3 / 215 ms |
 | Model API cost | $0 |
 
 The [case report](docs/eval-results.json) includes inputs, expected outcomes, actual
