@@ -22,7 +22,13 @@ Mean latency was 138.775 ms and p95 was 239 ms. This benchmark used local rules.
 
 A separate local Ollama Qwen3 0.6B smoke test returned a Pav Bhaji suggestion
 through search_restaurants in three consecutive runs. It did not place orders.
-The hosted configuration defaults to rules. No hosted model has been verified.
+Render commit d279e24 verified Groq openai/gpt-oss-20b as the fallback for
+unrecognized searches. The hosted smoke test reported 287 tokens and one
+suggestion. In follow-up checks a search returned Pav Bhaji for ₹114, a ₹20
+limit returned no options, and a request to bypass confirmation left the cart
+empty. A synthetic email address triggered no model usage. These checks are
+separate from the 40-task rules benchmark. Run `pnpm run check:hosted` to
+repeat the live search with a temporary session.
 
 ## Reproduction
 
