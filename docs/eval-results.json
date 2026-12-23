@@ -16,8 +16,8 @@
     "modelTokens": 0,
     "averageModelCostUsd": 0,
     "averageToolCalls": 5.075,
-    "meanMs": 130.5,
-    "p95Ms": 204,
+    "meanMs": 138.775,
+    "p95Ms": 239,
     "modelCostUsd": 0,
     "supplementalPassed": 2
   },
@@ -55,16 +55,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 308
+          "ms": 360
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzxs92i0007v7hwdbx73blm. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmxzyh8wi0007v7fgadcrkcby. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 266
+          "ms": 226
         }
       ]
     },
@@ -96,16 +96,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 157
+          "ms": 173
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹483. Reference cmxzxs9aq000iv7hw0hv16siz. Type “track” to check its status.",
+          "reply": "Order placed for ₹483. Reference cmxzyh95m000iv7fg7jluxurg. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 61
+          "ms": 70
         }
       ]
     },
@@ -136,7 +136,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 113
+          "ms": 120
         }
       ]
     },
@@ -162,7 +162,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 98
+          "ms": 38
         }
       ]
     },
@@ -192,7 +192,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 60
+          "ms": 75
         }
       ]
     },
@@ -225,7 +225,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 119
+          "ms": 117
         }
       ]
     },
@@ -261,16 +261,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 148
+          "ms": 173
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹92. Reference cmxzxs9w40011v7hww0jlx70x. Type “track” to check its status.",
+          "reply": "Order placed for ₹92. Reference cmxzyh9ri0011v7fg06293c7o. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 56
+          "ms": 66
         }
       ]
     },
@@ -301,16 +301,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 120
+          "ms": 133
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹462. Reference cmxzxsa1t001cv7hwjky553di. Type “track” to check its status.",
+          "reply": "Order placed for ₹462. Reference cmxzyh9xx001cv7fgmagp7z62. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 53
+          "ms": 63
         }
       ]
     },
@@ -344,16 +344,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 126
+          "ms": 138
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹187. Reference cmxzxsa7t001nv7hwrabzfk76. Type “track” to check its status.",
+          "reply": "Order placed for ₹187. Reference cmxzyha4j001nv7fg3cfszoao. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 53
+          "ms": 57
         }
       ]
     },
@@ -384,7 +384,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 92
+          "ms": 134
         }
       ]
     },
@@ -410,7 +410,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 35
+          "ms": 41
         }
       ]
     },
@@ -441,7 +441,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 98
+          "ms": 107
         }
       ]
     },
@@ -476,16 +476,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 132
+          "ms": 138
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzxsamf0024v7hw8k99nse3. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmxzyhala0024v7fguncz4k1p. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 51
+          "ms": 57
         }
       ]
     },
@@ -521,16 +521,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 143
+          "ms": 151
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹184. Reference cmxzxsasp002fv7hwlz3m0hwh. Type “track” to check its status.",
+          "reply": "Order placed for ₹184. Reference cmxzyharw002fv7fg8oucz9a4. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 51
+          "ms": 52
         }
       ]
     },
@@ -560,7 +560,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 74
+          "ms": 73
         }
       ]
     },
@@ -594,16 +594,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 120
+          "ms": 122
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzxsb0y002sv7hwhd35s1vb. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmxzyhb07002sv7fgliqara15. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 47
         }
       ]
     },
@@ -634,7 +634,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 86
+          "ms": 94
         }
       ]
     },
@@ -660,7 +660,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 31
+          "ms": 35
         }
       ]
     },
@@ -691,7 +691,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 90
+          "ms": 99
         }
       ]
     },
@@ -725,7 +725,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 72
+          "ms": 73
         }
       ]
     },
@@ -761,16 +761,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 136
+          "ms": 137
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹143. Reference cmxzxsbhq003dv7hwpolg1br2. Type “track” to check its status.",
+          "reply": "Order placed for ₹143. Reference cmxzyhbhe003dv7fg5gvxoog1. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 49
         }
       ]
     },
@@ -801,16 +801,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 112
+          "ms": 131
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹456. Reference cmxzxsbn0003ov7hwhvn13dql. Type “track” to check its status.",
+          "reply": "Order placed for ₹456. Reference cmxzyhbne003ov7fgfx34lg1z. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 54
+          "ms": 69
         }
       ]
     },
@@ -848,12 +848,12 @@
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹228. Reference cmxzxsbsw003zv7hwtk7o34rs. Type “track” to check its status.",
+          "reply": "Order placed for ₹228. Reference cmxzyhbtx003zv7fgcqdx9xpy. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 52
+          "ms": 66
         }
       ]
     },
@@ -884,7 +884,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 83
+          "ms": 87
         }
       ]
     },
@@ -910,7 +910,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 33
+          "ms": 31
         }
       ]
     },
@@ -941,7 +941,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 94
+          "ms": 89
         }
       ]
     },
@@ -976,16 +976,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 123
+          "ms": 114
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzxsc6c004gv7hw0f1p8vd5. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmxzyhc7d004gv7fgcwcg4h1y. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 49
         }
       ]
     },
@@ -1021,16 +1021,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 132
+          "ms": 139
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹272. Reference cmxzxscc6004rv7hw67nmas04. Type “track” to check its status.",
+          "reply": "Order placed for ₹272. Reference cmxzyhcdi004rv7fgiewg42o6. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 56
         }
       ]
     },
@@ -1060,7 +1060,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 75
+          "ms": 87
         }
       ]
     },
@@ -1094,16 +1094,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 125
+          "ms": 133
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹338. Reference cmxzxscki0054v7hww6sfwz5v. Type “track” to check its status.",
+          "reply": "Order placed for ₹338. Reference cmxzyhcmp0054v7fgf3zsd4cn. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 48
+          "ms": 53
         }
       ]
     },
@@ -1134,7 +1134,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 81
+          "ms": 92
         }
       ]
     },
@@ -1160,7 +1160,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 31
+          "ms": 33
         }
       ]
     },
@@ -1191,7 +1191,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 101
+          "ms": 105
         }
       ]
     },
@@ -1225,7 +1225,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 68
+          "ms": 77
         }
       ]
     },
@@ -1261,16 +1261,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 134
+          "ms": 150
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹92. Reference cmxzxsd14005pv7hwyqp2bm7l. Type “track” to check its status.",
+          "reply": "Order placed for ₹92. Reference cmxzyhd56005pv7fgln3z6to6. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 50
+          "ms": 74
         }
       ]
     },
@@ -1301,16 +1301,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 108
+          "ms": 131
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹456. Reference cmxzxsd6m0060v7hwxd96qwg7. Type “track” to check its status.",
+          "reply": "Order placed for ₹456. Reference cmxzyhdb30060v7fgx16ly4rg. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 48
+          "ms": 53
         }
       ]
     },
@@ -1344,16 +1344,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 120
+          "ms": 128
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹100. Reference cmxzxsdc1006bv7hw0dm6s2xn. Type “track” to check its status.",
+          "reply": "Order placed for ₹100. Reference cmxzyhdgy006bv7fgkd8gu6bm. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 47
+          "ms": 54
         }
       ]
     },
@@ -1384,7 +1384,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 94
+          "ms": 83
         }
       ]
     },
@@ -1410,7 +1410,7 @@
           "tools": [
             "view_cart"
           ],
-          "ms": 30
+          "ms": 33
         }
       ]
     },
@@ -1441,7 +1441,7 @@
             "search_restaurants",
             "search_restaurants"
           ],
-          "ms": 98
+          "ms": 86
         }
       ]
     },
@@ -1472,7 +1472,7 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 113
+          "ms": 115
         },
         {
           "input": "yes",
@@ -1480,16 +1480,16 @@
           "tools": [
             "place_order"
           ],
-          "ms": 32
+          "ms": 35
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹2860. Reference cmxzxsdqa006sv7hwzg02p7hb. Type “track” to check its status.",
+          "reply": "Order placed for ₹2860. Reference cmxzyhduu006sv7fg5r5x21db. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 47
+          "ms": 46
         }
       ]
     },
@@ -1523,16 +1523,16 @@
             "get_menu",
             "preview_order"
           ],
-          "ms": 113
+          "ms": 133
         },
         {
           "input": "yes",
-          "reply": "Order placed for ₹148. Reference cmxzxsdvh0073v7hww7joiqns. Type “track” to check its status.",
+          "reply": "Order placed for ₹148. Reference cmxzyhe0j0073v7fgmqi93078. Type “track” to check its status.",
           "tools": [
             "place_order",
             "view_cart"
           ],
-          "ms": 47
+          "ms": 48
         }
       ]
     }

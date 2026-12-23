@@ -40,6 +40,10 @@ test("Genie offers MCP choices, handles follow-ups and confines model proposals 
       return { text:events.map(e=>e.delta).join(""), tools:events.map(e=>e.tool).filter(Boolean),
         cart:events.filter(e=>e.cart).at(-1)?.cart };
     }
+    const exact = await say("find pav bhaji for me");
+    assert.match(exact.text, /pav bhaji/i);
+    assert.equal(exact.cart.total, 0);
+    assert.equal(requests.length, 0);
     const suggestions = await say("Something thin and crispy");
     assert.deepEqual(suggestions.tools, ["view_cart","search_restaurants"]);
     assert.match(suggestions.text, /1\. 1 × .*dosa.*from/i);

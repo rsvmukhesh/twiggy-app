@@ -3,8 +3,7 @@
 [Source](https://github.com/spoorthy26/twiggy-app) · [Demo](DEMO.md) · [Deployment](DEPLOYMENT.md)
 
 The production service exposes the commerce API, Genie and authenticated MCP tools.
-The optional local Genie chat runs separately. The free Render service runs
-commit 04c0f8a. [Readiness](https://twiggy-genie-api-jwqk.onrender.com/readyz)
+The optional local Genie chat runs separately. The free Render service exposes both endpoints. [Readiness](https://twiggy-genie-api-jwqk.onrender.com/readyz)
 and [health](https://twiggy-genie-api-jwqk.onrender.com/healthz) passed.
 The SDK verified bearer enforcement, eight typed tools, filtered menu,
 empty cart and revocation over HTTPS on 23 December 2026.
@@ -19,7 +18,7 @@ limiting and all eight hostile catalog descriptions. The database contained
 The [40-task report](eval-results.json) and [CSV](eval-results.csv) record 34
 successes, including 17 orders, 11 expected refusals and six clarifications.
 Tasks 5, 6, 15, 20, 29 and 34 failed. The evaluator detected zero violations.
-Mean latency was 130.5 ms and p95 was 204 ms. This benchmark used local rules.
+Mean latency was 138.775 ms and p95 was 239 ms. This benchmark used local rules.
 
 A separate local Ollama Qwen3 0.6B smoke test returned a Pav Bhaji suggestion
 through search_restaurants in three consecutive runs. It did not place orders.

@@ -15,19 +15,25 @@ export async function interpret(message: string, report?: (tokens:number | null)
   try {
     const endpoint = new URL(url);
     const local = ["127.0.0.1","localhost","[::1]"].includes(endpoint.hostname);
+    const structured = local && model.startsWith("qwen3");
     if (!local && (!key || endpoint.protocol !== "https:")) return;
     const res = await fetch(endpoint, { method: "POST", redirect: "error", signal: AbortSignal.timeout(local ? 30000 : 10000),
       headers: { ...(key ? { Authorization: "Bearer " + key } : {}), "Content-Type": "application/json" },
       body: JSON.stringify({ model, ...(local ? { temperature:0, max_tokens:640 } : {}), messages: [
         { role: "system", content: "Extract an English dish or cuisine for catalog search. Keep q short. Never invent a preference. If ambiguous do not call a tool. maxPrice is total rupees, maxEta is minutes." },
-        { role: "user", content: local && model.startsWith("qwen3") ? message + " /no_think" : message }
-      ], tools: [{ type: "function", function: { name: "search_restaurants",
-        description: "Find a dish or cuisine", parameters: z.toJSONSchema(query) } }] })
+        ...(structured ? [{role:"system", content:"Return a JSON search object. Use q for the dish name only, or return {} if unclear. Omit unspecified filters."}] : []),
+        { role: "user", content: structured
+          ? message.replace(/([a-z])-(?=[a-z])/gi, "$1 ") + " /no_think" : message }
+      ], ...(structured ? {response_format:{type:"json_schema", json_schema:{
+        name:"catalog_search", schema:z.toJSONSchema(query.partial())
+      }}} : {tools: [{ type: "function", function: { name: "search_restaurants",
+        description: "Find a dish or cuisine", parameters: z.toJSONSchema(query) } }]}) })
     });
     if (!res.ok) return;
     const response = await res.json();
     const tokens = response.usage?.total_tokens;
     report?.(Number.isSafeInteger(tokens) && tokens >= 0 ? tokens : null);
+    if (structured) return query.parse(JSON.parse(response.choices[0].message.content));
     const calls = response.choices?.[0]?.message?.tool_calls;
     if (!Array.isArray(calls) || calls.length !== 1) return;
     const fn = calls[0]?.function;

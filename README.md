@@ -357,10 +357,13 @@ The Ollama backend defaults to http://127.0.0.1:3001 so the standard API can
 keep port 3000. An explicit PORT overrides this default. Check /healthz for
 the process and /readyz for database and catalog availability.
 
-The check sends “Find pav bhaji for me” to Genie. The live local model proposes
+Genie recognizes all 46 base menu names locally. Local Qwen3 uses a validated
+JSON search response for requests outside that vocabulary.
+
+The check sends “Find pav-bhaji for me” to Genie. The live local model proposes
 a search. MCP returns the restaurant data and the test verifies that no purchase
-occurred. Three consecutive runs used 413, 409 and 409 tokens with response
-times of 3,168, 3,124 and 3,069 ms. There was no provider fee. Local compute
+occurred. Three consecutive runs used 237, 240 and 240 tokens with response
+times of 4,065, 4,230 and 4,203 ms. There was no provider fee. Local compute
 cost was not measured. These results are separate from the rules-only evaluation.
 The free deployment cannot reach a developer's loopback model. It uses local
 rules unless a hosted provider is explicitly configured.
@@ -382,7 +385,7 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 | Clarifications | 6 |
 | Detected constraint violations | 0 |
 | Mean MCP calls per task | 5.075 |
-| Mean / p95 latency per task | 130.5 / 204 ms |
+| Mean / p95 latency per task | 138.775 / 239 ms |
 | Model API cost | $0 |
 
 The [case report](docs/eval-results.json) includes inputs, expected outcomes, actual

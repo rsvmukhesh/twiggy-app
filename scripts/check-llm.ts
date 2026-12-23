@@ -19,7 +19,7 @@ async function main() {
     const start = performance.now();
     const reply = await fetch(base + "/api/genie", {
       method:"POST", headers:{authorization,"content-type":"application/json"},
-      body:JSON.stringify({message:"Find pav bhaji for me"}), signal:AbortSignal.timeout(40000)
+      body:JSON.stringify({message:"Find pav-bhaji for me"}), signal:AbortSignal.timeout(40000)
     });
     assert.ok(reply.ok);
     const events = (await reply.text()).trim().split("\n").map(line => JSON.parse(line));

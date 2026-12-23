@@ -17,7 +17,23 @@ type Tool = keyof typeof responses;
 type Emit = (event: object) => void;
 class Notice extends Error {}
 const numberWords: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10 };
-const foods = /\b(chicken biryani|paneer biryani|egg fried rice|masala dosa|prawn curry|fried rice|south indian|north indian|street food|dosa|paneer|biryani|idli|vada|noodles|chinese|dessert|healthy|seafood|chicken|prawn|pizza|rice|samosa|gulab jamun|fish|mutton|dal|roti|naan|kulfi|cake|upma)\b/;
+// Match full names before generic terms such as chicken, paneer or rice.
+const menuNames = [
+  "aloo paratha", "bhel puri", "butter chicken", "chettinad chicken",
+  "chicken kathi roll", "chilli paneer", "chocolate brownie", "chole bhature",
+  "crab masala", "dabeli", "dal makhani", "egg biryani",
+  "egg fried rice", "fish fry", "fruit custard", "grilled chicken bowl",
+  "gulab jamun", "hyderabadi chicken biryani", "idli sambar", "jeera rice",
+  "kadai paneer", "kung pao chicken", "lemon rice", "masala dosa",
+  "medu vada", "millet khichdi", "mutton biryani", "mysore masala dosa",
+  "paneer biryani", "paneer butter masala", "paneer tikka salad", "pani puri",
+  "pav bhaji", "peanut chikki", "prawn curry", "quinoa salad",
+  "rasmalai", "rava upma", "rogan josh", "schezwan fried rice",
+  "sprouts chaat", "vada pav", "veg dum biryani", "veg hakka noodles",
+  "veg manchurian", "veg thali",
+];
+const foods = new RegExp("\\b(" + menuNames.sort((a,b) => b.length - a.length).join("|") +
+  "|chicken biryani|paneer biryani|egg fried rice|masala dosa|prawn curry|fried rice|south indian|north indian|street food|dosa|paneer|biryani|idli|vada|noodles|chinese|dessert|healthy|seafood|chicken|prawn|pizza|rice|samosa|gulab jamun|fish|mutton|dal|roti|naan|kulfi|cake|upma)\\b");
 
 async function turn(client: Client, s: Session, message: string, emit: Emit) {
   async function call<K extends Tool>(name: K, args: Record<string, unknown> = {}) {
@@ -234,7 +250,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
       const maxPrice = Math.min(Math.floor((parsed.maxPrice ?? cap) / quantity), unitLimit);
       if (maxPrice < 1) return "What budget or quantity should I use instead?";
       const found = await call("search_restaurants", { ...parsed, maxPrice,
-        veg: s.veg || parsed.veg, maxEta: parsed.maxEta ?? s.eta, allMatches: true });
+        veg: s.veg || parsed.veg, maxEta: s.eta && parsed.maxEta ? Math.min(s.eta, parsed.maxEta) : s.eta ?? parsed.maxEta, allMatches: true });
       const matches = candidates(found.restaurants);
       if (matches.length) return offer(matches, quantity);
     }
@@ -254,7 +270,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     const other = await call("search_restaurants", {
       maxPrice:unitLimit, maxEta:s.eta, minSpice:!mild && /spicy/.test(text) ? 3 : undefined, allMatches:true
     });
-    const sweet = /dessert|gulab jamun|cake|kulfi/.test(dish ?? "");
+    const sweet = /dessert|gulab jamun|cake|kulfi|rasmalai|brownie|custard|chikki/.test(dish ?? "");
     const alternatives = candidates(other.restaurants.filter(r =>
       !dish || (r.cuisine.toLowerCase() === "desserts") === sweet))
       .filter(d => !mild || d.spiceLevel < 3);
