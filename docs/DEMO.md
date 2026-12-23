@@ -24,7 +24,7 @@
 | QA07 | Inspector discovery and SDK checkout | Eight tools, two approvals for ₹2,401 | Eight tools, placed then cancelled | Pass |
 | QA08 | Browser edit, confirmation, tracking, budget | Rejection above cap and unchanged cart | Verified in Edge | Pass |
 | QA09 | Forty supplied intents | Fulfill each task | 34 passed, six unavailable | Partial |
-| QA10 | Hosted MCP through public HTTPS | External client connects | No public URL | Pending |
+| QA10 | Hosted MCP through public HTTPS | External client connects | SDK verified eight tools, menu, cart and revocation | Pass |
 
 ## Viva questions
 

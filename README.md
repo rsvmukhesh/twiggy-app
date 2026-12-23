@@ -19,6 +19,10 @@ intent benchmark scored 34/40. See [submission notes](docs/SUBMISSION.md).
 
 ## Evaluator quick start
 
+The [live backend](https://twiggy-genie-api-jwqk.onrender.com/readyz) uses
+`https://twiggy-genie-api-jwqk.onrender.com/mcp` for authenticated MCP.
+Run `pnpm run check:mcp https://twiggy-genie-api-jwqk.onrender.com` to verify it.
+
 Use the same server origin for both endpoints. The examples use the [local setup](#quick-start).
 For a deployed server replace the local origin with its HTTPS origin.
 
@@ -428,4 +432,4 @@ The seed script reads `data/restaurants.json` and `data/dishes.json`. It validat
 Restaurant descriptions are excluded from agent results. Bearer tokens are stored as hashes.
 Checkout consumes a short-lived, user-bound confirmation in the same transaction that creates
 the order. The public evaluation endpoint creates demo users. Keep this deployment isolated from
-real commerce data. Public hosting and independent remote MCP verification are pending.
+real commerce data. The SDK contract check passed against the public Render service.

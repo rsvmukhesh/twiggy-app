@@ -3,7 +3,11 @@
 [Source](https://github.com/spoorthy26/twiggy-app) · [Demo](DEMO.md) · [Deployment](DEPLOYMENT.md)
 
 The production service exposes the commerce API, Genie and authenticated MCP tools.
-The optional local Genie chat runs separately. Public HTTPS verification is pending.
+The optional local Genie chat runs separately. The free Render service runs
+commit 04c0f8a. [Readiness](https://twiggy-genie-api-jwqk.onrender.com/readyz)
+and [health](https://twiggy-genie-api-jwqk.onrender.com/healthz) passed.
+The SDK verified bearer enforcement, eight typed tools, filtered menu,
+empty cart and revocation over HTTPS on 23 December 2026.
 
 ## Verification
 
@@ -25,5 +29,5 @@ The hosted configuration defaults to rules. No hosted model has been verified.
 
 Follow the [setup guide](../README.md) with an isolated test database. Run
 `pnpm test`, then `pnpm run eval`. For the local model run `pnpm run check:llm`.
-After deployment check GET /readyz and run `pnpm run check:mcp https://YOUR-HOST`
-against the service base URL. Use /mcp as the authenticated MCP endpoint.
+Run `pnpm run check:mcp https://twiggy-genie-api-jwqk.onrender.com`.
+The authenticated MCP endpoint is `https://twiggy-genie-api-jwqk.onrender.com/mcp`.
