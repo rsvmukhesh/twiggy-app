@@ -27,10 +27,16 @@ export async function interpret(message: string, report?: (tokens:number | null)
         groq ? { temperature:0, max_completion_tokens:512, reasoning_effort:"low" } : {}), messages: [
         { role: "system", content: "Extract an English dish or cuisine for catalog search. Keep q short. Never invent a preference. If ambiguous do not call a tool. maxPrice is total rupees, maxEta is minutes." },
         ...(structured ? [{role:"system", content:"Return a JSON search object. Use q for the dish name only, or return {} if unclear. Omit unspecified filters."}] : []),
-        ...(groq ? [{role:"system", content:"Normalize hyphenated dish names to spaces. Use search_restaurants for a clear food search."}] : []),
+        ...(groq ? [{role:"system", content:"Return only JSON search filters. Normalize hyphenated dish names to spaces. Set q to null for ambiguous requests. Use null for every unspecified filter."}] : []),
         { role: "user", content: structured
           ? message.replace(/([a-z])-(?=[a-z])/gi, "$1 ") + " /no_think" : message }
-      ], ...(structured ? {response_format:{type:"json_schema", json_schema:{
+      ], ...(groq ? {response_format:{type:"json_schema", json_schema:{
+        name:"catalog_search", strict:true, schema:{
+          type:"object", additionalProperties:false, required:["q","maxPrice","maxEta","veg"],
+          properties:{q:{type:["string","null"]}, maxPrice:{type:["integer","null"]},
+            maxEta:{type:["integer","null"]},veg:{type:["boolean","null"]}}
+        }
+      }}} : structured ? {response_format:{type:"json_schema", json_schema:{
         name:"catalog_search", schema:z.toJSONSchema(query.partial())
       }}} : {tools: [{ type: "function", function: { name: "search_restaurants",
         description: "Find a dish or cuisine", parameters: z.toJSONSchema(query) } }]}) })
@@ -47,6 +53,14 @@ export async function interpret(message: string, report?: (tokens:number | null)
     const response = await res.json();
     const tokens = response.usage?.total_tokens;
     report?.(Number.isSafeInteger(tokens) && tokens >= 0 ? tokens : null);
+    if (groq) {
+      const message = response.choices?.[0]?.message;
+      if (!message?.content || message.tool_calls?.length || message.refusal) return;
+      const values = z.strictObject({q:z.string().nullable(),maxPrice:z.number().nullable(),
+        maxEta:z.number().nullable(),veg:z.boolean().nullable()}).parse(JSON.parse(message.content));
+      if (!values.q) return;
+      return query.parse(Object.fromEntries(Object.entries(values).filter(([,v]) => v !== null)));
+    }
     if (structured) return query.parse(JSON.parse(response.choices[0].message.content));
     const calls = response.choices?.[0]?.message?.tool_calls;
     if (!Array.isArray(calls) || calls.length !== 1) return;

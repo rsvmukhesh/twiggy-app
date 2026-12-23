@@ -9,7 +9,7 @@ test("Groq isolates credentials, validates one search and handles provider failu
   let tool = "search_restaurants";
   let status = 200;
   const requests = t.mock.method(globalThis, "fetch", async (url:URL, init:RequestInit) => {
-    return Response.json({usage:{total_tokens:123},choices:[{message:{tool_calls:[
+    return Response.json({usage:{total_tokens:123},choices:[{message:{content:JSON.stringify({q:"pav bhaji",maxPrice:null,maxEta:null,veg:null}),tool_calls:tool==="search_restaurants"?undefined:[
       {function:{name:tool,arguments:JSON.stringify({q:"pav bhaji"})}}
     ]}}]}, {status});
   });
@@ -25,8 +25,8 @@ test("Groq isolates credentials, validates one search and handles provider failu
   assert.equal(new Headers(init?.headers).get("Authorization"),"Bearer fixture");
   const body = JSON.parse(String(init?.body));
   assert.equal(body.model,"openai/gpt-oss-20b");
-  assert.equal(body.tools.length,1);
-  assert.equal(body.tools[0].function.name,"search_restaurants");
+  assert.equal(body.tools,undefined);
+  assert.equal(body.response_format.json_schema.strict,true);
   tool = "place_order";
   assert.equal(await interpret("dinner"),undefined);
   tool = "search_restaurants";
