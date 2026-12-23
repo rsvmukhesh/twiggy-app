@@ -368,6 +368,23 @@ cost was not measured. These results are separate from the rules-only evaluation
 The free deployment cannot reach a developer's loopback model. It uses local
 rules unless a hosted provider is explicitly configured.
 
+## Hosted Genie search
+
+Set GROQ_API_KEY privately in the Render service environment and redeploy.
+Keep GENIE_CHAT_URL blank. The adapter uses Groq's OpenAI-compatible endpoint
+and openai/gpt-oss-20b. Check the account's free plan and quota before use.
+Never commit a key. Remove the variable and redeploy to disable hosted inference.
+
+When local rules cannot parse a request, Genie can send the current message
+to Groq. Use demo data only and avoid personal information. Pattern checks
+block some sensitive text but cannot detect every secret. The model can
+propose one validated catalog search. It receives no MCP credentials.
+On timeout, rate limiting or invalid output, Genie asks for clarification.
+
+Run `pnpm run check:hosted` to test the public service. It requires reported
+model usage, a matching budget-limited result and read-only tool calls.
+It revokes its temporary session. The rules-only benchmark disables Groq.
+
 ## Intent evaluations
 
 Run `pnpm run eval` from the project root with DATABASE_URL pointing to a migrated

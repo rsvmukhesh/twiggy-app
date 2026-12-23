@@ -8,6 +8,7 @@ import restaurants from "../data/restaurants.json";
 
 // A local-only benchmark must never send fixture messages to a configured provider.
 delete process.env.GENIE_CHAT_URL;
+delete process.env.GROQ_API_KEY;
 const db = new PrismaClient();
 type Case = {
   id: number; text: string; profile: { city: string; diet: string; allergens: string[]; budget?: number };

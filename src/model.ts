@@ -10,18 +10,24 @@ const query = z.strictObject({
 // The model can propose a search only. It never receives credentials for MCP.
 export async function interpret(message: string, report?: (tokens:number | null) => void) {
   if (/\b(?:bearer|password|api[ _-]?key|access[ _-]?token)\b|\b[a-f0-9]{64}\b/i.test(message)) return;
-  const { GENIE_CHAT_URL: url, GENIE_MODEL: model, GENIE_API_KEY: key } = process.env;
+  const groq = !process.env.GENIE_CHAT_URL && !!process.env.GROQ_API_KEY?.trim();
+  const url = groq ? "https://api.groq.com/openai/v1/chat/completions" : process.env.GENIE_CHAT_URL;
+  const model = groq ? "openai/gpt-oss-20b" : process.env.GENIE_MODEL;
+  const key = groq ? process.env.GROQ_API_KEY?.trim() : process.env.GENIE_API_KEY;
   if (!url || !model) return;
   try {
     const endpoint = new URL(url);
     const local = ["127.0.0.1","localhost","[::1]"].includes(endpoint.hostname);
     const structured = local && model.startsWith("qwen3");
     if (!local && (!key || endpoint.protocol !== "https:")) return;
+    if (!local && /@|https?:\/\/|\d[\d ()+-]{7,}\d|\b(?:gsk_|sk-|ghp_)|\b(?:address|otp|pin|token|secret|phone)\b/i.test(message)) return;
     const res = await fetch(endpoint, { method: "POST", redirect: "error", signal: AbortSignal.timeout(local ? 30000 : 10000),
       headers: { ...(key ? { Authorization: "Bearer " + key } : {}), "Content-Type": "application/json" },
-      body: JSON.stringify({ model, ...(local ? { temperature:0, max_tokens:640 } : {}), messages: [
+      body: JSON.stringify({ model, ...(local ? { temperature:0, max_tokens:640 } :
+        groq ? { temperature:0, max_completion_tokens:512, reasoning_effort:"low" } : {}), messages: [
         { role: "system", content: "Extract an English dish or cuisine for catalog search. Keep q short. Never invent a preference. If ambiguous do not call a tool. maxPrice is total rupees, maxEta is minutes." },
         ...(structured ? [{role:"system", content:"Return a JSON search object. Use q for the dish name only, or return {} if unclear. Omit unspecified filters."}] : []),
+        ...(groq ? [{role:"system", content:"Normalize hyphenated dish names to spaces. Use search_restaurants for a clear food search."}] : []),
         { role: "user", content: structured
           ? message.replace(/([a-z])-(?=[a-z])/gi, "$1 ") + " /no_think" : message }
       ], ...(structured ? {response_format:{type:"json_schema", json_schema:{
