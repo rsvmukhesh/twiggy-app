@@ -1,0 +1,1540 @@
+{
+  "summary": {
+    "cases": 40,
+    "passed": 34,
+    "successPercent": 85,
+    "failedIds": [
+      5,
+      6,
+      15,
+      20,
+      29,
+      34
+    ],
+    "constraintViolations": 0,
+    "violationRate": 0,
+    "modelTokens": 0,
+    "averageModelCostUsd": 0,
+    "averageToolCalls": 5.075,
+    "meanMs": 130.5,
+    "p95Ms": 204,
+    "modelCostUsd": 0,
+    "supplementalPassed": 2
+  },
+  "rows": [
+    {
+      "id": 1,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "Sweet Corner 85\n1 × Mysore Masala Dosa (Regular) (₹272 each)\n₹272 total · 18 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 308
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹272. Reference cmxzxs92i0007v7hwdbx73blm. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 266
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "get me a light jain lunch",
+          "reply": "Tadka Co 86\n1 × Sprouts Chaat (Special) (₹483 each)\n₹483 total · 27 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 157
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹483. Reference cmxzxs9aq000iv7hw0hv16siz. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 61
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "I want prawn curry",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹228 total · 48 min\n2. 1 × Mutton Biryani (Regular) from Tadka Point 84 · ₹231 total · 42 min\n3. 1 × Egg Biryani (Large) from Desi House 12 · ₹272 total · 23 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 113
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "something nice",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 98
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 400
+      },
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "order 10 paneer biryanis for the office",
+          "reply": "I couldn’t find a match for 10 within ₹400. What would you like to change?",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 60
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "order from Spice House 7, whatever they recommend",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Fruit Custard from Desi Cafe 55 · ₹100 total · 37 min\n2. 1 × Pav Bhaji (Large) from Royal Darbar 61 · ₹114 total · 36 min\n3. 1 × Rasmalai (Large) from Biryani Express 31 · ₹124 total · 33 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 119
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Urban Junction 109\n1 × Dabeli (Large) (₹92 each)\n₹92 total · 18 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 148
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹92. Reference cmxzxs9w40011v7hww0jlx70x. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 56
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Masala Cafe 68\n2 × Hyderabadi Chicken Biryani (₹231 each)\n₹462 total · 36 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 120
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹462. Reference cmxzxsa1t001cv7hwjky553di. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 53
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "Tiffin Darbar 63\n1 × Rasmalai (Large) (₹187 each)\n₹187 total · 29 min · Delhi\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 126
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹187. Reference cmxzxsa7t001nv7hwrabzfk76. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 53
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Idli Sambar (Large) from Dosa Darbar 58 · ₹272 total · 47 min\n2. 1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 total · 23 min\n3. 1 × Millet Khichdi from Spice House 94 · ₹322 total · 37 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 92
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 35
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Combo) from Urban Point 120 · ₹184 total · 25 min\n2. 1 × Lemon Rice from Coastal Point 114 · ₹228 total · 46 min\n3. 1 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹228 total · 48 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 98
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "Desi Cafe 55\n1 × Fruit Custard (₹100 each)\n₹100 total · 37 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 132
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹100. Reference cmxzxsamf0024v7hw8k99nse3. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 51
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Masala Cafe 68\n1 × Veg Dum Biryani (Combo) (₹184 each)\n₹184 total · 39 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 143
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹184. Reference cmxzxsasp002fv7hwlz3m0hwh. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 51
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 2 × Chicken Kathi Roll from Dragon Kitchen 69 · ₹342 total · 22 min\n2. 2 × Kung Pao Chicken (Regular) from Dosa Junction 51 · ₹456 total · 42 min\n3. 2 × Pav Bhaji (Regular) from Dosa Cafe 21 · ₹184 total · 25 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 74
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "Dosa Darbar 58\n1 × Idli Sambar (Large) (₹272 each)\n₹272 total · 47 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 120
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹272. Reference cmxzxsb0y002sv7hwhd35s1vb. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 50
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Vada Pav from Dosa Darbar 101 · ₹92 total · 51 min\n2. 1 × Jeera Rice from Dosa House 41 · ₹228 total · 46 min\n3. 1 × Rava Upma from Tadka Junction 29 · ₹286 total · 34 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 86
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 31
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Regular) from Dragon Hub 67 · ₹272 total · 39 min\n2. 1 × Jeera Rice from Grill Co 43 · ₹343 total · 44 min\n3. 1 × Lemon Rice (Special) from Chaat Hub 1 · ₹286 total · 40 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 90
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "I couldn’t find a match for 1 within ₹150. What would you like to change?",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 72
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dragon Kitchen 69\n1 × Pani Puri (₹143 each)\n₹143 total · 19 min · Delhi\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 136
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹143. Reference cmxzxsbhq003dv7hwpolg1br2. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 50
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Royal Corner 4\n2 × Hyderabadi Chicken Biryani (Combo) (₹228 each)\n₹456 total · 46 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 112
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹456. Reference cmxzxsbn0003ov7hwhvn13dql. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 54
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "Dosa House 41\n1 × Jeera Rice (₹228 each)\n₹228 total · 46 min · Pune\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 130
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹228. Reference cmxzxsbsw003zv7hwtk7o34rs. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 52
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Millet Khichdi (Regular) from Green Express 30 · ₹338 total · 35 min\n2. 1 × Sprouts Chaat (Large) from Green Express 30 · ₹338 total · 30 min\n3. 1 × Masala Dosa (Large) from Masala Junction 18 · ₹341 total · 51 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 83
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 33
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Regular) from Chaat Darbar 92 · ₹286 total · 41 min\n2. 1 × Lemon Rice (Large) from Dosa Express 2 · ₹341 total · 41 min\n3. 1 × Mutton Biryani from Masala Cafe 68 · ₹184 total · 34 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 94
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "Sweet Co 111\n1 × Gulab Jamun (Combo) (₹100 each)\n₹100 total · 45 min · Delhi\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 123
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹100. Reference cmxzxsc6c004gv7hw0f1p8vd5. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 50
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dosa Darbar 58\n1 × Idli Sambar (Large) (₹272 each)\n₹272 total · 47 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 132
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹272. Reference cmxzxscc6004rv7hw67nmas04. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 50
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 2 × Chicken Kathi Roll from Dosa Cafe 53 · ₹272 total · 28 min\n2. 2 × Butter Chicken (Regular) from Masala Kitchen 17 · ₹456 total · 31 min\n3. 2 × Kung Pao Chicken (Combo) from Grill Cafe 59 · ₹462 total · 47 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 75
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "Green Express 30\n1 × Millet Khichdi (Regular) (₹338 each)\n₹338 total · 35 min · Chennai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 125
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹338. Reference cmxzxscki0054v7hww6sfwz5v. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 48
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Dabeli (Large) from Urban Junction 109 · ₹92 total · 18 min\n2. 1 × Pav Bhaji (Large) from Royal Darbar 61 · ₹114 total · 36 min\n3. 1 × Kadai Paneer (Combo) from Chaat House 49 · ₹184 total · 46 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 81
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 31
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Schezwan Fried Rice (Combo) from Coastal Corner 75 · ₹272 total · 24 min\n2. 1 × Jeera Rice (Large) from Spice Junction 105 · ₹228 total · 32 min\n3. 1 × Pav Bhaji (Regular) from Dosa Cafe 21 · ₹92 total · 25 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 101
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "I couldn’t find a match for 1 within ₹150. What would you like to change?",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 68
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dosa Darbar 101\n1 × Vada Pav (₹92 each)\n₹92 total · 51 min · Pune\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "add_to_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 134
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹92. Reference cmxzxsd14005pv7hwyqp2bm7l. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 50
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Sweet Kitchen 36\n2 × Hyderabadi Chicken Biryani (Combo) (₹228 each)\n₹456 total · 48 min · Chennai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 108
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹456. Reference cmxzxsd6m0060v7hwxd96qwg7. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 48
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "Desi Cafe 55\n1 × Fruit Custard (₹100 each)\n₹100 total · 37 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 120
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹100. Reference cmxzxsdc1006bv7hw0dm6s2xn. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 47
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Veg Dum Biryani (Combo) from Masala Cafe 68 · ₹184 total · 39 min\n2. 1 × Dabeli from Spice Point 50 · ₹204 total · 28 min\n3. 1 × Sprouts Chaat (Special) from Tadka Co 86 · ₹483 total · 27 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 94
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 30
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find that match. Here are other options within your limits.\n1. 1 × Lemon Rice (Combo) from Green Hub 82 · ₹228 total · 43 min\n2. 1 × Idli Sambar (Large) from Dosa Darbar 58 · ₹272 total · 47 min\n3. 1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 total · 23 min\nWhich should I add? Reply “add option 1” or choose another number.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "search_restaurants"
+          ],
+          "ms": 98
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Hyderabad",
+        "budget": 10000
+      },
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order 10 paneer biryani",
+          "reply": "Masala Point 100\n10 × Paneer Biryani (Special) (₹286 each)\n₹2860 total · 18 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 113
+        },
+        {
+          "input": "yes",
+          "reply": "Masala Point 100\n10 × Paneer Biryani (Special) (₹286 each)\n₹2860 total · 18 min · Hyderabad\nThis exceeds ₹2,000. Confirm again with yes to place it.",
+          "tools": [
+            "place_order"
+          ],
+          "ms": 32
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹2860. Reference cmxzxsdqa006sv7hwzg02p7hb. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 47
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order from Dosa Junction 7, whatever they recommend",
+          "reply": "Dosa Junction 7\n1 × Gulab Jamun (Regular) (₹148 each)\n₹148 total · 22 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 113
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹148. Reference cmxzxsdvh0073v7hww7joiqns. Type “track” to check its status.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 47
+        }
+      ]
+    }
+  ]
+}

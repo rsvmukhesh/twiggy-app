@@ -1,0 +1,43 @@
+{
+  "name": "twiggy-genie",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "tsx src/server.ts",
+    "dev:genie": "tsx scripts/serve-genie.ts",
+    "dev:ollama": "tsx scripts/serve-ollama.ts",
+    "check:llm": "tsx scripts/check-llm.ts",
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "eval": "tsx scripts/eval.ts",
+    "check:mcp": "tsx scripts/check-mcp.ts",
+    "test:browser": "tsx --test tests/genie.test.ts",
+    "test": "tsx --test tests/backend.test.ts tests/dataset.test.ts tests/auth.test.ts tests/catalog.test.ts tests/cart.test.ts tests/orders.test.ts tests/mcp.test.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "10",
+    "@modelcontextprotocol/sdk": "1",
+    "@prisma/client": "^6.19.0",
+    "dotenv": "^16.4.7",
+    "fastify": "5",
+    "zod": "4"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^2.20.0",
+    "@types/node": "22",
+    "playwright-core": "^1.66.1",
+    "prisma": "^6.19.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3"
+  },
+  "prisma": {
+    "seed": "tsx scripts/seed.ts"
+  }
+}

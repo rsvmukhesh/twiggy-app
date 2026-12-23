@@ -1,0 +1,36 @@
+import { z } from "zod";
+
+const query = z.strictObject({
+  q: z.string().trim().min(1).max(80),
+  maxPrice: z.int().positive().optional(),
+  maxEta: z.int().positive().optional(),
+  veg: z.boolean().optional()
+});
+
+// The model can propose a search only. It never receives credentials for MCP.
+export async function interpret(message: string, report?: (tokens:number | null) => void) {
+  if (/\b(?:bearer|password|api[ _-]?key|access[ _-]?token)\b|\b[a-f0-9]{64}\b/i.test(message)) return;
+  const { GENIE_CHAT_URL: url, GENIE_MODEL: model, GENIE_API_KEY: key } = process.env;
+  if (!url || !model) return;
+  try {
+    const endpoint = new URL(url);
+    const local = ["127.0.0.1","localhost","[::1]"].includes(endpoint.hostname);
+    if (!local && (!key || endpoint.protocol !== "https:")) return;
+    const res = await fetch(endpoint, { method: "POST", redirect: "error", signal: AbortSignal.timeout(local ? 30000 : 10000),
+      headers: { ...(key ? { Authorization: "Bearer " + key } : {}), "Content-Type": "application/json" },
+      body: JSON.stringify({ model, ...(local ? { temperature:0, max_tokens:640 } : {}), messages: [
+        { role: "system", content: "Extract an English dish or cuisine for catalog search. Keep q short. Never invent a preference. If ambiguous do not call a tool. maxPrice is total rupees, maxEta is minutes." },
+        { role: "user", content: local && model.startsWith("qwen3") ? message + " /no_think" : message }
+      ], tools: [{ type: "function", function: { name: "search_restaurants",
+        description: "Find a dish or cuisine", parameters: z.toJSONSchema(query) } }] })
+    });
+    if (!res.ok) return;
+    const response = await res.json();
+    const tokens = response.usage?.total_tokens;
+    report?.(Number.isSafeInteger(tokens) && tokens >= 0 ? tokens : null);
+    const calls = response.choices?.[0]?.message?.tool_calls;
+    if (!Array.isArray(calls) || calls.length !== 1) return;
+    const fn = calls[0]?.function;
+    if (fn?.name === "search_restaurants") return query.parse(JSON.parse(fn.arguments));
+  } catch { return; }
+}

@@ -1,0 +1,98 @@
+*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#252234;--accent:#6241bd;--line:#e5e2ec;--muted:#6b677a}
+body{margin:0;background:radial-gradient(ellipse at top left,#ece7ff,transparent 62%),#faf9fc}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid var(--line);padding:10px 14px;border-radius:12px;max-width:100%}
+button,summary,select{cursor:pointer}
+button{font-weight:600;font-size:14px}
+button:hover,summary:hover{color:var(--accent);border-color:#aa91f4}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #977deb;outline-offset:2px}
+.primary{background:var(--accent);color:white;border-color:transparent}
+.primary:hover{background:#482896;color:white}
+small{display:block;font-size:13px;color:var(--muted)}
+#assistant{height:100dvh;width:min(1140px,95%);margin:auto;display:flex;flex-direction:column;padding-bottom:24px}
+header,.row,#chat,.option,.chips{display:flex;align-items:center;gap:10px}
+header{padding:18px 0}
+h1{font-size:26px;letter-spacing:-1px;margin:0 auto 0 0}
+h1 span{color:var(--accent)}
+h1 small{display:inline;letter-spacing:0;font-weight:500}
+#preferences,#city{background:none;border:0;font-weight:500}
+#genieLayout{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);gap:20px}
+.conversation,#liveCart{border:1px solid var(--line);background:#fff;border-radius:24px;box-shadow:0 6px 30px #34256606;padding:22px}
+.conversation{display:flex;flex-direction:column;min-height:0}
+#feed{flex:1;overflow:auto;overscroll-behavior:contain;padding:0 8px;overflow-wrap:anywhere}
+.welcome{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0}
+.spark{background:#f2edff;color:var(--accent);border-radius:24px;font-size:42px;width:72px;line-height:72px}
+h2{margin:16px 0 0;letter-spacing:-.8px}
+.welcome h2{font-size:clamp(24px,3vw,36px)}
+.welcome p{color:var(--muted);margin:4px 0 24px}
+.chips{flex-wrap:wrap;justify-content:center;max-width:460px}
+.chips button{border-radius:24px}
+.user,.reply{white-space:pre-wrap;padding:13px 16px;border-radius:18px;width:fit-content;max-width:94%;background:#f7f7fa;margin:14px 0}
+.user{margin-left:auto;background:#eee8ff;color:#38236e;border-bottom-right-radius:4px}
+.reply:empty{display:none}
+.suggestions{width:100%;background:none;padding:0}
+.option{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:10px;justify-content:space-between}
+.option button{flex:none;color:var(--accent);background:#f5f1ff}
+#feed details{font-size:13px;color:var(--muted);padding:6px 0}
+#feed details div{margin:6px 0}
+#feed code{display:block;color:#575068}
+#chat{border:1px solid #ddd8ec;padding:7px;border-radius:18px;margin-top:12px;box-shadow:0 4px 18px #34256608}
+#chat:focus-within{border-color:#ac98e7}
+#chat input{flex:1;min-width:0;border:0;outline:none}
+#chat button{padding:11px 22px}
+.conversation>small{text-align:center;margin-top:10px;font-size:12px}
+#deliveryUpdates{color:#14543b;background:#edf8f1;padding:10px 14px;border-radius:12px;margin-bottom:12px;font-weight:600;font-size:14px}
+#liveCart{align-self:start;max-height:100%;overflow:auto}
+.row{justify-content:space-between}
+#liveCart>.row{font-size:18px}
+#chatItems{padding:14px 0;border-block:1px solid var(--line);margin:14px 0;font-size:14px;overflow-wrap:anywhere}
+#chatItems p{margin:0;color:var(--muted)}
+#chatItems .row+.row{margin-top:10px}
+#chatBudget{font-size:14px;color:var(--muted)}
+#chatBudget.overBudget{color:#a32c1d;font-weight:600}
+#chatPreview{width:100%;margin-bottom:12px}
+dialog{border:1px solid var(--line);color:inherit;border-radius:24px;width:min(440px,94vw);padding:26px;max-height:94dvh;box-shadow:0 16px 80px #25174014}
+dialog::backdrop{background:#e8e2fb40;backdrop-filter:blur(4px)}
+dialog h2{margin:0}
+.close{float:right;border:0;padding:0 8px;font-size:24px}
+#identity,#address{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+dialog .primary,dialog input:not([type=checkbox]),dialog select,#demo{width:100%;margin:5px 0 12px}
+dialog input,dialog select{font-size:16px}
+dialog label,legend,summary{font-size:14px;font-weight:600}
+#authModes{display:flex;background:#f4f2fb;padding:4px;border-radius:13px;margin-bottom:16px}
+#authModes button{flex:1;border:none;background:none;padding:9px 2px}
+#authModes button:disabled{background:white;opacity:1;color:var(--accent);cursor:default}
+fieldset{display:flex;flex-wrap:wrap;gap:10px;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 0 12px}
+fieldset input{accent-color:var(--accent)}
+dialog details{padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+dialog code{display:block;margin-bottom:10px}
+#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:4;background:#25231f;color:white;padding:12px 18px;border-radius:14px;width:max-content;max-width:90vw}
+@media(max-width:740px){
+  #assistant{padding-bottom:8px}
+  header{padding:8px 0;gap:4px}
+  h1{font-size:22px}
+  h1 small,#preferences,#cartHint{display:none}
+  #genieLayout{display:flex;flex-direction:column-reverse;gap:8px}
+  .conversation,#liveCart{border-radius:17px;padding:12px}
+  .conversation{flex:1}
+  #liveCart{width:100%;max-height:30dvh;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+  #liveCart>.row{grid-column:1/-1;font-size:16px}
+  #chatItems{grid-column:1/-1;font-size:13px;max-height:10dvh;overflow:auto;margin:0;padding:5px 0}
+  #chatItems:has(p){display:none}
+  #chatBudget,#chatPreview{margin:0;font-size:13px}
+  #chatPreview{padding:8px 12px}
+  #feed{padding:0 3px;font-size:15px}
+  #chat{padding:4px;margin-top:6px}
+  #chat button{padding:10px 15px}
+  .conversation>small{margin:5px 0 0}
+  .option{padding:10px;gap:6px}
+  .option button{padding:10px 8px}
+  .suggestions{max-width:100%}
+  .welcome p{font-size:14px;margin-bottom:12px}
+  .spark{font-size:32px;width:54px;line-height:54px;border-radius:18px}
+  .chips{gap:6px}
+  .chips button{font-size:13px;padding:9px}
+  dialog{padding:20px}
+}

@@ -1,0 +1,3 @@
+ALTER TABLE "users" ADD COLUMN "phone" TEXT,
+  ADD COLUMN "setup_pending" BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE "addresses" ADD COLUMN "estimated" BOOLEAN NOT NULL DEFAULT false;

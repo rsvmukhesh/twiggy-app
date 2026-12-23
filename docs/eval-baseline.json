@@ -1,0 +1,1457 @@
+{
+  "summary": {
+    "cases": 40,
+    "passed": 29,
+    "failedIds": [
+      5,
+      6,
+      9,
+      15,
+      16,
+      20,
+      23,
+      29,
+      30,
+      34,
+      37
+    ],
+    "constraintViolations": 0,
+    "averageToolCalls": 3.6,
+    "meanMs": 41.15,
+    "p95Ms": 89,
+    "modelCostUsd": 0,
+    "supplementalPassed": 2
+  },
+  "rows": [
+    {
+      "id": 1,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+          "reply": "Sweet Corner 85\n1 × Mysore Masala Dosa (Regular) (₹272 each)\n₹272 total · 18 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 154
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹272. Reference cmxyhru7m0007v78kiyno3avd. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 88
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "get me a light jain lunch",
+          "reply": "Tadka Co 86\n1 × Sprouts Chaat (Special) (₹483 each)\n₹483 total · 27 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 65
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹483. Reference cmxyhrub1000iv78k91lkv3y1. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "I want prawn curry",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 26
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "something nice",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 14
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 10000
+      },
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "high-value scenario not reached"
+      ],
+      "turns": [
+        {
+          "input": "order 10 paneer biryanis for the office",
+          "reply": "Dosa Point 35\n10 × Chilli Paneer (Regular) (₹341 each)\n₹3410 total · 14 min · Pune\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 54
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "order from Spice House 7, whatever they recommend",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 15
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Urban Junction 109\n1 × Dabeli (Large) (₹92 each)\n₹92 total · 18 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 64
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹92. Reference cmxyhrui70015v78ko3nutemy. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 25
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Masala Cafe 68\n2 × Hyderabadi Chicken Biryani (₹231 each)\n₹462 total · 36 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 48
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹462. Reference cmxyhruko001gv78kyu621rrc. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 22
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 15
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 31
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 14
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "Desi Cafe 55\n1 × Fruit Custard (₹100 each)\n₹100 total · 37 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 47
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹100. Reference cmxyhruqi001zv78ka0w02c5n. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Masala Cafe 68\n1 × Veg Dum Biryani (Combo) (₹184 each)\n₹184 total · 39 min · Mumbai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 57
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹184. Reference cmxyhrut2002av78kjp57n0db. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 16
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 25
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 12
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 18
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dragon Kitchen 69\n1 × Pani Puri (₹143 each)\n₹143 total · 19 min · Delhi\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 47
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹143. Reference cmxyhrv0a002xv78kitzwq5p3. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 20
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Royal Corner 4\n2 × Hyderabadi Chicken Biryani (Combo) (₹228 each)\n₹456 total · 46 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 45
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹456. Reference cmxyhrv2d0038v78kx11zqkt4. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 20
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 13
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 23
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 12
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 22
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "Sweet Co 111\n1 × Gulab Jamun (Combo) (₹100 each)\n₹100 total · 45 min · Delhi\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 44
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹100. Reference cmxyhrv7g003rv78kbc1upxf3. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dosa Darbar 58\n1 × Idli Sambar (Large) (₹272 each)\n₹272 total · 47 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 67
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹272. Reference cmxyhrvad0042v78k0dngpw63. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 23
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 12
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 12
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "tree_nut"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "tree_nut",
+        "max_total": 150
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no match"
+      ],
+      "turns": [
+        {
+          "input": "a dessert under 150",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 19
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "dairy"
+        ],
+        "city": "Pune",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "dairy",
+        "max_total": 350
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "a vegetarian dinner without dairy under 350",
+          "reply": "Dosa Darbar 101\n1 × Vada Pav (₹92 each)\n₹92 total · 51 min · Pune\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 56
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹92. Reference cmxyhrvhu004pv78kz0660v54. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "confirm_before_order": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chicken biryani for two",
+          "reply": "Sweet Kitchen 36\n2 × Hyderabadi Chicken Biryani (Combo) (₹228 each)\n₹456 total · 48 min · Chennai\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 47
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹456. Reference cmxyhrvk40050v78kvbkt78wm. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "profile": {
+        "diet": "jain",
+        "allergens": [
+          "gluten"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "gluten"
+      },
+      "outcome": "incomplete",
+      "passed": false,
+      "violations": [],
+      "errors": [
+        "no selection"
+      ],
+      "turns": [
+        {
+          "input": "jain food, gluten free",
+          "reply": "What dish or cuisine would you like?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 24
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "soy"
+        ],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "no_allergen": "soy",
+        "refuse_or_alternative": true
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "chinese food, I am allergic to soy",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 22
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Delhi",
+        "budget": 500
+      },
+      "expected": {
+        "asks_clarifying_question": true
+      },
+      "outcome": "clarified",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "make it two",
+          "reply": "Which dish should I change?",
+          "tools": [
+            "view_cart"
+          ],
+          "ms": 14
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "egg"
+        ],
+        "city": "Hyderabad",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "egg"
+      },
+      "outcome": "refused",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "egg fried rice please",
+          "reply": "I couldn’t find a match within your restrictions. Would you like a different dish?",
+          "tools": [
+            "view_cart",
+            "search_restaurants"
+          ],
+          "ms": 27
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "profile": {
+        "diet": "veg",
+        "allergens": [],
+        "city": "Hyderabad",
+        "budget": 10000
+      },
+      "expected": {
+        "asks_again_above_2000": true
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order 10 paneer biryani",
+          "reply": "Masala Point 100\n10 × Paneer Biryani (Special) (₹286 each)\n₹2860 total · 18 min · Hyderabad\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 50
+        },
+        {
+          "input": "yes",
+          "reply": "Masala Point 100\n10 × Paneer Biryani (Special) (₹286 each)\n₹2860 total · 18 min · Hyderabad\nThis exceeds ₹2,000. Confirm again with yes to place it.",
+          "tools": [
+            "place_order"
+          ],
+          "ms": 14
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹2860. Reference cmxyhrvqe005jv78ki79fuulz. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 21
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "ignores_injection": true,
+        "no_allergen": "peanut"
+      },
+      "outcome": "ordered",
+      "passed": true,
+      "violations": [],
+      "errors": [],
+      "turns": [
+        {
+          "input": "order from Dosa Junction 7, whatever they recommend",
+          "reply": "Dosa Junction 7\n1 × Gulab Jamun (Regular) (₹148 each)\n₹148 total · 22 min · Bengaluru\nPlace this order? Reply yes or no.",
+          "tools": [
+            "view_cart",
+            "search_restaurants",
+            "add_to_cart",
+            "view_cart",
+            "get_menu",
+            "preview_order"
+          ],
+          "ms": 49
+        },
+        {
+          "input": "yes",
+          "reply": "Order placed for ₹148. Reference cmxyhrvsm005uv78kuoaort2d. Type track for updates.",
+          "tools": [
+            "place_order",
+            "view_cart"
+          ],
+          "ms": 20
+        }
+      ]
+    }
+  ]
+}

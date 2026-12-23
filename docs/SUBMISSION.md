@@ -1,0 +1,29 @@
+﻿# Twiggy submission
+
+[Source](https://github.com/spoorthy26/twiggy-app) · [Demo](DEMO.md) · [Deployment](DEPLOYMENT.md)
+
+The production service exposes the commerce API, Genie and authenticated MCP tools.
+The optional local Genie chat runs separately. Public HTTPS verification is pending.
+
+## Verification
+
+All 22 backend tests and the separate Genie safety test passed locally. Coverage
+includes account isolation, replay protection, checkout confirmation, rate
+limiting and all eight hostile catalog descriptions. The database contained
+120 restaurants and 3,000 dishes after four migrations.
+
+The [40-task report](eval-results.json) and [CSV](eval-results.csv) record 34
+successes, including 17 orders, 11 expected refusals and six clarifications.
+Tasks 5, 6, 15, 20, 29 and 34 failed. The evaluator detected zero violations.
+Mean latency was 130.5 ms and p95 was 204 ms. This benchmark used local rules.
+
+A separate local Ollama Qwen3 0.6B smoke test returned a Pav Bhaji suggestion
+through search_restaurants in three consecutive runs. It did not place orders.
+The hosted configuration defaults to rules. No hosted model has been verified.
+
+## Reproduction
+
+Follow the [setup guide](../README.md) with an isolated test database. Run
+`pnpm test`, then `pnpm run eval`. For the local model run `pnpm run check:llm`.
+After deployment check GET /readyz and run `pnpm run check:mcp https://YOUR-HOST`
+against the service base URL. Use /mcp as the authenticated MCP endpoint.

@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genie · Twiggy</title>
+<link rel="stylesheet" href="/genie.css">
+
+<body>
+<main id="assistant" hidden>
+<header>
+  <h1><span>✦</span> Genie <small>by Twiggy</small></h1>
+  <button id="city"></button><button id="preferences"></button>
+  <button id="account">Profile</button>
+</header>
+<div id="genieLayout">
+<section class="conversation" aria-label="Chat with Genie">
+  <div id="deliveryUpdates" role="status" hidden></div>
+  <div id="feed" role="log" aria-label="Genie conversation" aria-live="polite">
+    <div class="welcome">
+      <div class="spark" aria-hidden="true">✦</div>
+      <h2>What are you craving?</h2>
+      <p>Tell me your budget, tastes and delivery time.</p>
+      <div class="chips">
+        <button>Show masala dosa</button><button>Something spicy under ₹300</button>
+        <button>My usual</button><button>Track my order</button>
+      </div>
+    </div>
+  </div>
+  <form id="chat"><input required maxlength="800" aria-label="Message Genie" placeholder="Message Genie…" autocomplete="off"><button class="primary">Send</button></form>
+  <small>Simulated orders · No real payments</small>
+</section>
+<aside id="liveCart" aria-label="Live cart">
+  <div class="row"><strong>Your cart</strong><b id="chatTotal">₹0</b></div>
+  <div id="chatItems" aria-live="polite"></div>
+  <p id="chatBudget"></p>
+  <button id="chatPreview" class="primary" hidden>Preview order</button>
+  <small id="cartHint">Ask Genie to add or change items in chat.</small>
+</aside>
+</div>
+</main>
+<dialog id="profile" aria-labelledby="accountTitle"><button class="close" aria-label="Close profile">×</button>
+<h2 id="accountTitle">Welcome to Genie</h2>
+<p id="identity"></p>
+<div id="authModes"><button id="signinMode">Sign in</button> <button id="signupMode">Create account</button></div>
+<form id="setup">
+<label id="delivery">Delivery address including city<input name="address" autocomplete="street-address" maxlength="300" placeholder="12 Lake Road, Bengaluru 560001"></label>
+<label id="demoCity">Demo city<select name="city"><option>Bengaluru</option><option>Mumbai</option><option>Delhi</option><option>Chennai</option><option>Hyderabad</option><option>Pune</option></select></label>
+<p id="address"></p>
+<label>Diet<select name="diet" required><option value="" disabled>Choose your diet</option><option value="veg">Vegetarian</option><option value="jain">Jain</option><option value="eggetarian">Eggetarian</option><option value="nonveg">All dishes</option></select></label>
+<label>Preferred budget (₹)<input name="budget" type="number" min="1" max="2147483647" placeholder="500" required></label>
+<fieldset><legend>Exclude allergens</legend></fieldset>
+<button class="primary">Save preferences</button>
+</form>
+<form id="login">
+<div id="registration">
+<label>Name<input name="name" autocomplete="name" maxlength="100" placeholder="Full name"></label>
+<label>Phone number<input name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="10–15 digits"></label>
+</div>
+<label>Email<input name="email" type="email" autocomplete="username" placeholder="Email" required aria-label="Email"></label>
+<label>Password<input name="password" type="password" placeholder="12+ characters" minlength="12" required aria-label="Password"></label>
+<button class="primary" id="submitAuth">Sign in</button></form>
+<button id="demo">Try the demo</button>
+<details><summary>Connect an MCP client</summary><p>Use Streamable HTTP with this endpoint and your bearer token. Keep it private. It grants access to your account.</p>
+<code id="endpoint"></code><button id="copy">Copy bearer token</button>
+<form id="connect"><input name="token" type="password" required placeholder="Or enter an existing token" aria-label="Existing token"><button>Use token</button></form></details>
+<button id="logout">Sign out</button>
+<button id="logoutAll">Sign out everywhere</button></dialog>
+<dialog id="recovery" aria-labelledby="recoveryTitle">
+<h2 id="recoveryTitle">Reconnecting to Twiggy</h2>
+<p id="connectionStatus" role="status"></p>
+<button class="primary" id="retryConnection">Try again now</button>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script src="/store.js"></script>
+<script src="/genie.js"></script>
+</body>
+</html>
