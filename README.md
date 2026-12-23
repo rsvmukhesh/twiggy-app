@@ -388,6 +388,11 @@ It revokes its temporary session. The rules-only benchmark disables Groq.
 
 ## Intent evaluations
 
+Run `pnpm run test:genie` on a seeded, isolated test database for 20 additional
+chat scenarios. These verify search choices, lowest price, dietary restrictions,
+cart edits and repeated confirmation against stored records. They run without
+model inference and are scored separately from the supplied benchmark.
+
 Run `pnpm run eval` from the project root with DATABASE_URL pointing to a migrated
 test database seeded with the supplied v1 data. No running web server or model key is needed.
 The script starts a loopback Fastify server for each case, creates a fresh account via
@@ -403,7 +408,7 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 | Clarifications | 6 |
 | Detected constraint violations | 0 |
 | Mean MCP calls per task | 4.9 |
-| Mean / p95 latency per task | 125.3 / 215 ms |
+| Mean / p95 latency per task | 124.025 / 220 ms |
 | Model API cost | $0 |
 
 The [case report](docs/eval-results.json) includes inputs, expected outcomes, actual

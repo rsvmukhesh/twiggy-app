@@ -33,4 +33,5 @@ jobs:
       - run: pnpm run db:deploy
       - run: pnpm run db:seed
       - run: pnpm test
+      - run: pnpm run test:genie
       - run: pnpm run eval

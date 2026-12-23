@@ -245,7 +245,9 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
   function candidates(rows: z.infer<typeof responses.search_restaurants>["restaurants"]) {
     return rows.filter(r => r.isOpen && (!restaurantId || restaurantId === r.id))
       .flatMap(r => r.dishes.filter(safe).map(d => ({ ...d, restaurantId:r.id, restaurantName:r.name })))
-      .sort((a,b) => b.rating - a.rating || a.price - b.price);
+      .sort((a,b) => /\b(cheapest|lowest price|least expensive)\b/.test(text)
+        ? a.price - b.price || b.rating - a.rating
+        : b.rating - a.rating || a.price - b.price);
   }
   if (!Number.isSafeInteger(quantity) || quantity < 1) return "How many portions would you like?";
   const unitLimit = Math.floor((cap - basket.total + (swap ? old.quantity * old.unitPrice : 0)) / (swap ? old.quantity : quantity));
@@ -272,6 +274,8 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
       || r.cuisine.toLowerCase().includes(dish)) })))
     .filter(d => (!swap || d.id !== old.dishId) && (!mild || d.spiceLevel < (previous?.spiceLevel ?? 3)));
   const choice = options[0];
+  const browsing = /^(show|find|suggest|recommend|what|search|look up|list|compare|do you have|is there|(?:can|could|may) i (?:see|view|browse)|i(?:'d| would) like to see)\b/.test(followup)
+    || /\boptions\b/.test(followup);
   if (dish && menuNames.includes(dish) && !swap && !restaurant) {
     const label = dish.replace(/\b\w/g, c => c.toUpperCase());
     if (!choice) {
@@ -283,7 +287,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
         return label + " is only available at other restaurants for this search. Your cart can only contain items from one restaurant. Would you like to keep your current cart?";
       return "I couldn’t find " + label + " within your current city, budget and preferences. Would you like to try another dish?";
     }
-    if (text === dish || /^(show|find|suggest|recommend|what|search|look up|list|compare|do you have|is there)\b/.test(followup))
+    if (text === dish || followup === dish || browsing)
       return offer(options, quantity, false, true);
   }
   if (!choice && q && !swap) {
@@ -304,7 +308,7 @@ async function turn(client: Client, s: Session, message: string, emit: Emit) {
     return "I couldn’t find a match for " + quantity + " within ₹" + (cap - basket.total) + ". What would you like to change?";
   }
   if (!choice) return "I couldn’t find a match within your restrictions. Would you like a different dish?";
-  if (/^(show|find|suggest|recommend|what|search|look up|list|compare|do you have|is there)\b/.test(followup)) return offer(options, quantity);
+  if (browsing) return offer(options, quantity);
   await call("add_to_cart", swap ? { action: "swap", previousId: old.dishId, dishId: choice.id }
     : { dishId: choice.id, quantity });
   return preview();

@@ -13,6 +13,7 @@
     "start": "node dist/server.js",
     "eval": "tsx scripts/eval.ts",
     "check:mcp": "tsx scripts/check-mcp.ts",
+    "test:genie": "tsx --test tests/genie-scenarios.test.ts",
     "test:browser": "tsx --test tests/genie.test.ts",
     "test": "tsx --test tests/model.test.ts tests/backend.test.ts tests/dataset.test.ts tests/auth.test.ts tests/catalog.test.ts tests/cart.test.ts tests/orders.test.ts tests/mcp.test.ts",
     "typecheck": "tsc --noEmit",
