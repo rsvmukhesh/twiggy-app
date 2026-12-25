@@ -409,7 +409,6 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 | Mean / p95 latency per task | 70.825 / 125 ms |
 | Mean MCP calls per task | 5.025 |
 | Model API cost | $0 (rules-only benchmark) |
-| Model API cost | $0 |
 
 The checked-in [case report](docs/eval-results.json) is the earlier 34/40 baseline.
 The latest CI run regenerates the detailed JSON and CSV reports and uploads them as
