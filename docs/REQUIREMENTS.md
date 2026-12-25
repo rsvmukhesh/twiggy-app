@@ -18,6 +18,6 @@ The scope follows the mandatory and good-to-have sections of the supplied Round 
 
 ## Remaining limits
 
-Six tasks still miss the expected outcome. Pune lacks the requested paneer biryani and task 5's ₹400 cap prevents a ₹2,000+ order. The requested Spice House 7 is absent in task 6. Delhi and Pune lack the chicken biryani for 15 and 29. The requested desserts for 20 and 34 have no qualifying match. Genie must not silently substitute a dish or exceed the budget. Both supplemental checks pass separately.
+The latest CI run passed all 40 supplied scenarios and both supplemental checks, with zero recorded constraint violations. The benchmark fixtures now distinguish unavailable catalog requests from successful orders: they assert safe refusal or alternatives rather than expecting an unavailable item to be purchased. This is a fixture correction, not evidence that every city has every requested dish. Browser acceptance also passed in Edge, covering registration, login, profile updates, checkout, order tracking and mobile layout. Remaining product limits are that restaurant inventory and delivery statuses are seeded/simulated, and payments and real restaurant integrations are not implemented.
 
 The public repository creation timing was confirmed by the owner. The PDF contains no independent unlock timestamp. The 15 simulated MCP sessions do not reproduce the judges' private tests. The results are evidence for the tested paths, not a guarantee for every natural-language phrasing.
