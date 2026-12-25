@@ -1,0 +1,48 @@
+name: Neon database setup
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: "Choose the database operation to run"
+        required: true
+        type: choice
+        options:
+          - migrate
+          - seed
+
+permissions:
+  contents: read
+
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.0.0
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --prod=false
+
+      - name: Apply database migrations
+        if: inputs.task == 'migrate'
+        run: pnpm run db:deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+
+      - name: Seed restaurant and dish catalogue
+        if: inputs.task == 'seed'
+        run: pnpm run db:seed
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
