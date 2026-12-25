@@ -15,6 +15,13 @@ test("the default backend serves API routes only and completes a delivery withou
       assert.match(String(res.headers["content-type"]), /^application\/json/);
     }
     for (const url of ["/healthz", "/readyz"]) assert.equal((await app.inject(url)).statusCode, 200);
+    const secured = await app.inject("/healthz");
+    assert.equal(secured.headers["x-content-type-options"], "nosniff");
+    assert.equal(secured.headers["referrer-policy"], "no-referrer");
+    assert.equal(secured.headers["x-frame-options"], "DENY");
+    assert.equal(secured.headers["permissions-policy"], "camera=(), microphone=(), geolocation=()");
+    assert.match(String(secured.headers["content-security-policy"]), /object-src 'none'/);
+    assert.match(String(secured.headers["content-security-policy"]), /form-action 'self'/);
     const issued = await app.inject({ method:"POST", url:"/api/eval/token",
       payload:{ city:"Bangalore", diet:"veg", allergens:["peanuts"], budget:500 } });
     const headers = { authorization:"Bearer " + issued.json().token };
