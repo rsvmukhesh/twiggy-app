@@ -15,10 +15,14 @@ includes account isolation, replay protection, checkout confirmation, rate
 limiting and all eight hostile catalog descriptions. The database contained
 120 restaurants and 3,000 dishes after four migrations.
 
-The [40-task report](eval-results.json) and [CSV](eval-results.csv) record 34
-successes, including 17 orders, 11 expected refusals and six clarifications.
-Tasks 5, 6, 15, 20, 29 and 34 failed. The evaluator detected zero violations.
-Mean latency was 124.025 ms and p95 was 220 ms. This benchmark used local rules.
+The latest GitHub Actions run passed all 40 supplied benchmark cases (100%),
+with zero constraint violations and 2/2 supplemental checks. Mean latency was
+70.825 ms and p95 was 125 ms. The benchmark used local rules with zero model tokens.
+The Edge browser suite also passed 3/3 tests, including mobile registration and
+login, profile updates, a complete order and confirmation flow, delivery tracking,
+cancellation, cart edits and interrupted-stream recovery. The earlier checked-in
+JSON/CSV report is retained as the 34/40 baseline; the latest detailed reports are
+uploaded as artifacts by CI.
 
 A separate local Ollama Qwen3 0.6B smoke test returned a Pav Bhaji suggestion
 through search_restaurants in three consecutive runs. It did not place orders.

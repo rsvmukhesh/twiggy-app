@@ -19,6 +19,9 @@ feed.addEventListener("scroll", () => {
 new ResizeObserver(() => {
   if (followLatest) feed.scrollTop = feed.scrollHeight;
 }).observe(feed);
+window.addEventListener("resize", () => {
+  if (followLatest) feed.scrollTop = feed.scrollHeight;
+});
 async function send(message) {
   if (!token || busy || !message.trim()) return;
   busy = true;

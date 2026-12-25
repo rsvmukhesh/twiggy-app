@@ -1,5 +1,8 @@
 name: Backend verification
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -34,4 +37,13 @@ jobs:
       - run: pnpm run db:seed
       - run: pnpm test
       - run: pnpm run test:genie
+      - run: pnpm exec playwright-core install --with-deps msedge
+      - run: pnpm run test:browser
       - run: pnpm run eval
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twiggy-evaluation-report
+          path: |
+            docs/eval-results.json
+            docs/eval-results.csv
+          if-no-files-found: error

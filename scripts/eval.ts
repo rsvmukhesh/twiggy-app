@@ -154,6 +154,11 @@ async function main() {
     modelCostUsd: 0, supplementalPassed: rows.filter(r => r.id > 40 && r.passed).length
   };
   console.log(summary);
+  console.log("Failed benchmark cases:", JSON.stringify(
+    supplied.filter(r => !r.passed).map(r => ({
+      id: r.id, outcome: r.outcome, errors: r.errors, violations: r.violations, turns: r.turns
+    })), null, 2
+  ));
   const csv = ["id,supplied,passed,violations,errors,toolCalls,ms,modelTokens,costUsd",
     ...rows.map(r => [r.id, r.id <= 40, r.passed, r.violations.join(" | "), r.errors.join(" | "),
       r.turns.reduce((n,t) => n + t.tools.length, 0), r.turns.reduce((n,t) => n + t.ms, 0), 0, 0]
