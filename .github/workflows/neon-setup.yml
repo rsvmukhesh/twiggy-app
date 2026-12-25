@@ -35,6 +35,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --prod=false
 
+      - name: Generate Prisma client
+        run: pnpm exec prisma generate
+
       - name: Apply database migrations
         if: inputs.task == 'migrate'
         run: pnpm run db:deploy
