@@ -40,3 +40,10 @@ jobs:
       - run: pnpm exec playwright-core install --with-deps msedge
       - run: pnpm run test:browser
       - run: pnpm run eval
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twiggy-evaluation-report
+          path: |
+            docs/eval-results.json
+            docs/eval-results.csv
+          if-no-files-found: error
