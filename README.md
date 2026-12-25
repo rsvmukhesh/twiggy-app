@@ -13,11 +13,11 @@ a model key. No payments are taken or real orders sent.
 
 ## Verification summary
 
-The backend passed 23 tests on an isolated PostgreSQL instance. The direct SDK
-simulation ran 15 independent ordering sessions across six cities and four diets.
-MCP Inspector listed the tools and read the cart. A separate agent safety test
-verified that model-proposed placement cannot bypass user approval. The supplied
-intent benchmark scored 34/40. See [submission notes](docs/SUBMISSION.md).
+The backend, Genie scenario suite and browser acceptance suite pass in GitHub Actions.
+The latest CI evaluation passed all 40 supplied benchmark cases, with zero constraint
+violations and 2/2 supplemental cases. The Edge browser suite passed all three tests,
+including mobile registration, account recovery and the full ordering conversation.
+See [submission notes](docs/SUBMISSION.md) and the latest [CI run](https://github.com/rsvmukhesh/twiggy-app/actions/runs/51806508526).
 
 ## Evaluator quick start
 
@@ -402,17 +402,18 @@ the test orders and users. Use a dedicated database in case a run is interrupted
 
 | Local PostgreSQL, rules only | Result |
 | --- | ---: |
-| Task success | 34/40 (85%) |
-| Completed simulated orders | 17 |
-| Expected refusals | 11 |
-| Clarifications | 6 |
-| Detected constraint violations | 0 |
-| Mean MCP calls per task | 4.9 |
-| Mean / p95 latency per task | 124.025 / 220 ms |
+| Latest CI task success | 40/40 (100%) |
+| Constraint violations | 0 |
+| Supplemental scenarios | 2/2 passed |
+| Browser acceptance tests | 3/3 passed |
+| Mean / p95 latency per task | 70.825 / 125 ms |
+| Mean MCP calls per task | 5.025 |
+| Model API cost | $0 (rules-only benchmark) |
 | Model API cost | $0 |
 
-The [case report](docs/eval-results.json) includes inputs, expected outcomes, actual
-replies, tool names, durations and pass/fail status. Each run replaces this report.
+The checked-in [case report](docs/eval-results.json) is the earlier 34/40 baseline.
+The latest CI run regenerates the detailed JSON and CSV reports and uploads them as
+a workflow artifact, so the results can be inspected without changing the repository.
 The [initial run](docs/eval-baseline.json) passed 29/40. Five Jain requests asked
 for unnecessary clarification. Genie now accepts Jain food as a search constraint.
 The initial parser also shortened “paneer biryanis” to “paneer”, selecting chilli
