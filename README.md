@@ -17,7 +17,7 @@ The backend, Genie scenario suite and browser acceptance suite pass in GitHub Ac
 The latest CI evaluation passed all 40 supplied benchmark cases, with zero constraint
 violations and 2/2 supplemental cases. The Edge browser suite passed all three tests,
 including mobile registration, account recovery and the full ordering conversation.
-See [submission notes](docs/SUBMISSION.md) and the latest [CI run](https://github.com/rsvmukhesh/twiggy-app/actions/runs/51806508526).
+See [submission notes](docs/SUBMISSION.md) and the latest [CI run](https://github.com/rsvmukhesh/twiggy-app/actions/runs/51806852350).
 
 ## Evaluator quick start
 
