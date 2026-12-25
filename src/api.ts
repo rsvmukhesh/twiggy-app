@@ -82,7 +82,15 @@ export function buildApi(db: Db) {
     done(new CartError("Form data is unsupported. Send application/json instead.", 415));
   });
   app.register(rateLimit, { max: 120, timeWindow: "1 minute" });
-  app.addHook("onRequest", async (_, reply) => { reply.header("Cache-Control", "no-store"); });
+  app.addHook("onRequest", async (_, reply) => {
+    reply.header("Cache-Control", "no-store");
+    reply.header("X-Content-Type-Options", "nosniff");
+    reply.header("Referrer-Policy", "no-referrer");
+    reply.header("X-Frame-Options", "DENY");
+    reply.header("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+    reply.header("Content-Security-Policy",
+      "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+  });
   // Register routes after the plugin has installed its onRoute hook.
   app.register(async routes => registerRoutes(routes, db));
   return app;
